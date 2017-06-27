@@ -1,10 +1,8 @@
-The XACML 3.0 Core standard allows to use extra attribute data types not defined in the standard. Before you can use such datatypes in Authzforce API,
-you must implement and provide it as an Attribute Datatype extension, or get it from a third party as such; 
-and then you deploy it on Authzforce server and enable it on a specific domain. 
+The XACML 3.0 Core standard allows to use extra attribute data types not defined in the standard. Before you can use such datatypes in Authzforce, you must implement and provide it as an Attribute Datatype extension, or get it from a third party as such. 
 The AuthZForce project also provides a separate Datatype extension example for documentation and testing purposes.
 If you wish to make your own Attribute Datatype extension, read on the next section.
-If you wish to test the example provided by AuthZForce or if you have another one ready for use, you may jump to the section 
-`Integrating an Attribute Datatype extension into AuthZForce Server`_.
+
+TODO: mention natively supported data-types and test one.
 
 Making an Attribute Datatype extension
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
