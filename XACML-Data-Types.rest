@@ -67,43 +67,12 @@ The steps to make your own Attribute Datatype extension for AuthZForce go as fol
    
 #. Run Maven ``package`` to produce a JAR from the Maven project.
 
-Now you have an Attribute Datatype extension ready for integration into AuthZForce Server, as explained in the next section.
+Now you have an Attribute Datatype extension ready for integration into AuthZForce Core, as explained in the next section.
 
-Integrating an Attribute Datatype extension into AuthZForce Server
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Integrating an Attribute Datatype extension into AuthZForce Core
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This section assumes you have an Attribute Datatype extension in form of a JAR, typically produced by the process described in the previous section. 
-You may use AuthZForce PDP Core Tests JAR if you only wish to test the examples in this documentation. 
-This JAR is `available on Maven Central <http://repo1.maven.org/maven2/org/ow2/authzforce/authzforce-ce-core/5.0.2/authzforce-ce-core-5.0.2-tests.jar>`_.
 
-The steps to integrate the extension into the AuthZForce Server go as follows:
-
-#. Make the JAR - and any extra dependency - visible from the AuthZForce webapp in Tomcat. 
-   One way to do it consists to copy the JAR (e.g. ``authzforce-ce-core-5.0.2-tests.jar`` in our example) 
-   into ``/opt/authzforce-ce-server/webapp/WEB-INF/lib``. For other ways, please refer to
-   `Tomcat HowTo <http://wiki.apache.org/tomcat/HowTo#How_do_I_add_JARs_or_classes_to_the_common_classloader_without_adding_them_to_.24CATALINA_HOME.2Flib.3F>`_.
-
-#. Finally, restart Tomcat to apply changes.
-
-Enabling an Attribute Datatype extension on a domain
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Once you have deployed the extension on Authzforce, following previous instructions, 
-you are ready to enable it on a specific domain's PDP by updating the PDP properties with an enabled 
-``feature`` of type ``urn:ow2:authzforce:feature-type:pdp:data-type`` and value equal to the ID returned by the method ``getId()`` of the extension's factory implementation class. 
-The following example enables the datatype ``dnsName-value`` (defined in DLP/NAC profile) on the PDP, provided that the AuthZForce PDP Core Tests JAR has been deployed (see previous section):
-
-.. code-block:: xml
-   :linenos:
-
-   PUT /domains/iMnxv7sDEeWFwqVFFMDLTQ/pap/pdp.properties
-   Content-Type: application/xml
- 
-   <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-   <pdpPropertiesUpdate xmlns="http://authzforce.github.io/rest-api-model/xmlns/authz/5">
-    <feature 
-     type="urn:ow2:authzforce:feature-type:pdp:data-type" 
-     enabled="true">urn:oasis:names:tc:xacml:3.0:data-type:dnsName-value</feature>
-    <rootPolicyRefExpression>root</rootPolicyRefExpression>
-   </pdpPropertiesUpdate>
+Add an attributeDatatype element - with the identifier corresponding to your implementation as value - to the pdp element in the PDP configuration file (XML).
 
