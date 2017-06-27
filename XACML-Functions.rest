@@ -1,0 +1,78 @@
+The XACML 3.0 Core standard allows to use extra functions not defined in the standard. Before you can use such functions in Authzforce, you must implement and provide it as an Function extension, or get it from a third party as such.
+The AuthZForce project also provides a separate Function extension example for documentation and testing purposes.
+If you wish to make your own Function extension, read on the next section.
+
+TODO: mention natively supported Functions and test one.
+
+Making a Function extension
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The steps to make your own Function extension go as follows:
+
+#. Create a Maven project with ``jar`` packaging type and following Maven dependency:
+
+   .. code-block:: xml
+      :linenos:
+   
+      ...
+      <dependencies>
+       <dependency>
+        <groupId>org.ow2.authzforce</groupId>
+        <artifactId>authzforce-ce-core-pdp-api</artifactId>
+        <version>7.1.1</version>
+       </dependency>
+       ...
+      </dependencies> 
+      ...
+
+#. If you want to implement one/some/all of the equivalent of XACML 3.0 standard bag functions (§A.3.10) or set functions (§A.3.11) 
+   for a new attribute datatype (provided by an Attribute Datatype extension), create a Java class either extending class 
+   ``org.ow2.authzforce.core.pdp.api.func.BaseFunctionSet`` or, as second resort, implementing interface 
+   ``org.ow2.authzforce.core.pdp.api.func.FunctionSet``,
+   and, in either case, use ``org.ow2.authzforce.core.pdp.api.func.FirstOrderBagFunctions#getFunctions(DatatypeFactory<AV>)`` 
+   to create all the bag functions from the new attribute datatype factory. 
+   
+   Else create a Java class either extending class ``org.ow2.authzforce.core.pdp.api.func.BaseFunction`` 
+   or, as second resort, implementing interface ``org.ow2.authzforce.core.pdp.api.func.Function``; this class must have a public no-argument constructor or no constructor.
+   Instead of implementing this ``Function`` interface directly, you should extend one of the following ``Function`` sub-classes when it applies:
+   
+   * ``org.ow2.authzforce.core.pdp.api.func.ComparisonFunction``: to be extended for implementing comparison functions 
+     ``type-greater-than``, ``type-greater-than-or-equal``, ``type-less-than`` and ``type-less-than-or-equal``. 
+     Examples from XACML 3.0 Core standard: see §A.3.6 and §A.3.8.
+   * ``org.ow2.authzforce.core.pdp.api.func.EqualTypeMatchFunction``: to be extended for implementing match functions with two parameters of same type`. Examples from 
+     XACML 3.0 Core standard: equality functions in §A.3.1, ``x500name-match``, ``string-starts-with``.
+     You may use 
+     `AuthZForce TestDNSNameValueEqualFunction class <https://github.com/authzforce/core/blob/release-5.0.2/src/test/java/org/ow2/authzforce/core/test/custom/TestDNSNameValueEqualFunction.java>`_
+     (used for AuthZForce unit tests) as an example. This example provides a test implementation of function ``dnsName-value-equal`` defined in 
+     `XACML Data Loss Prevention / Network Access Control (DLP/NAC) Profile Version 1.0 <http://docs.oasis-open.org/xacml/xacml-3.0-dlp-nac/v1.0/xacml-3.0-dlp-nac-v1.0.html>`_. 
+   * ``org.ow2.authzforce.core.pdp.api.func.NonEqualTypeMatchFunction``: to be extended for implementing match functions with two parameters of different type. 
+     Examples from XACML 3.0 Core standard: ``rfc822Name-match``, ``anyURI-starts-with``, ``dnsName-regexp-match``.
+   * ``org.ow2.authzforce.core.pdp.api.func.HigherOrderBagFunction``: to be extended for implementing higher-order bag functions.
+     Examples from XACML 3.0 Core standard are functions in §A.3.12.
+   * ``org.ow2.authzforce.core.pdp.api.func.FirstOrderFunction.SingleParameterTyped``: 
+     to be extended for implementing first-order functions having all parameters of the same type, when previous cases do not apply. 
+     Examples from XACML 3.0 Core standard are logical ``and``, ``or`` or ``not`` in §A.3.5.
+   * ``org.ow2.authzforce.core.pdp.api.func.FirstOrderFunction.MultiParameterTyped``: 
+     to be extended for implementing first-order functions having at least two different types of parameters, when previous cases do not apply.
+     Examples from XACML 3.0 Core standard are logical ``n-of`` and ``*-substring`` functions.
+   * ``org.ow2.authzforce.core.pdp.api.func.FirstOrderFunction.BaseFunction``: 
+     to be extended for implementing functions when none of the previous cases apply.
+
+#. When your implementation class is ready, create a text file ``org.ow2.authzforce.core.pdp.api.PdpExtension`` in
+   folder ``src/main/resources/META-INF/services`` (you have to create the folder first) and put the fully qualified
+   name of your implementation class on the first line of this file, like in the
+   `example from Authzforce source code <https://github.com/authzforce/core/blob/release-5.0.2/src/test/resources/META-INF/services/org.ow2.authzforce.core.pdp.api.PdpExtension>`_.
+   
+#. Run Maven ``package`` to produce a JAR from the Maven project.
+
+Now you have a Function extension ready for use by AuthZForce, as explained in the next section.
+
+Integrating a Function extension into AuthZForce
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This section assumes you have a Function extension in form of a JAR, typically produced by the process described in the previous section. 
+You may use AuthZForce PDP Core Tests JAR if you only wish to test the examples in this documentation. 
+This JAR is `available on Maven Central <http://repo1.maven.org/maven2/org/ow2/authzforce/authzforce-ce-core/5.0.2/authzforce-ce-core-5.0.2-tests.jar>`_.
+
+To enable the new function, add a function element with corresponding function ID as value inside the pdp element in the PDP configuration file (XML).
+
