@@ -3,7 +3,7 @@
 Policy Providers are PDP extensions to get policies for evaluation from various kinds of policy repositories: local filesystem, remote services, databases, etc. 
 
 # Out-of-the-box Policy Providers
-The following Policy Providers are provided out-of-the-box: 
+The following Policy Providers are provided out-of-the-box in open source: 
 
 ID | Description | XML schema location |Required Maven dependency|Implementation class
 --- | --- | --- | --- | ---
