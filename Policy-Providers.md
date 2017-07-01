@@ -5,18 +5,26 @@ Policy Providers are PDP extensions to get policies for evaluation from various 
 # Out-of-the-box Policy Providers
 The following Policy Providers are provided out-of-the-box in open source: 
 
-ID | Description | XML schema location |Required Maven dependency|Implementation class
+ID | Description | XML schema URL |Required Maven dependency|Implementation class
 --- | --- | --- | --- | ---
 `{http://authzforce.github.io/core/xmlns/pdp/5.0}` `StaticRefPolicyProvider` | Gets policies from a list of URLs to XACML Policy(Set) documents, each URL using any of the following schemes: `http`, `https`, `file`, `jar`, `classpath`.| [classpath:pdp.xsd](../../blob/master/pdp-engine/src/main/resources/pdp.xsd)|`org.ow2.authzforce`/`authzforce-ce-core-pdp-engine`/`9.0.1` (and later)|[org.ow2.authzforce.core.pdp.impl.policy.CoreRefPolicyProviderModule](../../blob/master/pdp-engine/src/main/java/org/ow2/authzforce/core/pdp/impl/policy/CoreRefPolicyProviderModule.java)
 `{http://authzforce.github.io/core/xmlns/test/3}` `MongoDBBasedPolicyProvider` | Gets policies from a MongoDB database. | [classpath:org.ow2.authzforce.core.pdp.testutil.ext.xsd](../../blob/master/pdp-testutils/src/main/resources/org.ow2.authzforce.core.pdp.testutil.ext.xsd)|`org.ow2.authzforce`/`authzforce-ce-core-pdp-testutils`/`9.0.1` (and later)|[org.ow2.authzforce.core.pdp.testutil.ext.MongoDBRefPolicyProviderModule](../../blob/master/pdp-testutils/src/main/java/org/ow2/authzforce/core/pdp/testutil/ext/MongoDBRefPolicyProviderModule.java)
 
 Column info:
 * ID: XML {namespace}type to use to instantiate the extension in a PDP configuration file. The namespace is used in the PDP extensions schema to enable the extension, i.e. in the schema whose location is passed as `extensionXsdLocation` argument to `BasePdpEngine.getInstance(...)`, you must have an entry: `<xs:import namespace="http://authzforce.github.io/core/xmlns/test/3" />` (where `xs` would be the prefix associated to namespace `http://www.w3.org/2001/XMLSchema`), except for extensions implemented in package `org.ow2.authzforce.core.pdp.impl`;
-* XML schema location: `uri` value to be used in the XML catalog entry, i.e. in the XML catalog whose location is passed as `catalogLocation` argument to `BasePdpEngine.getInstance(...)`, you must have an entry: `<uri name="{the XML namespace in *ID* column}" uri="{the XML schema location}" />` , except for extensions implemented in package `org.ow2.authzforce.core.pdp.impl`. Follow the link to go to the XML schema where the extension's configuration format (XML type definition) is defined.
+* XML schema URL: `uri` value to be used in the XML catalog entry, i.e. in the XML catalog whose location is passed as `catalogLocation` argument to `BasePdpEngine.getInstance(...)`, you must have an entry: `<uri name="{the XML namespace in *ID* column}" uri="{the XML schema location}" />` , except for extensions implemented in package `org.ow2.authzforce.core.pdp.impl`. Follow the link to go to the XML schema where the extension's configuration format (XML type definition) is defined.
+* Implementation class: Java implementation class.
+
+# Using Policy Providers
+If and only if the implementation class of the Policy Provider you want to use is in package `org.ow2.authzforce.core.pdp.impl`, jump to step 4 (skip 1 to 3).
+1. Make sure the JAR corresponding to the *Required Maven dependency* in table above for the Policy Provider you wish to use, and its own dependencies, if any, are on the classpath.
+1. Import the schema of the Policy Provider into the *extension activation* XSD file, e.g. `pdp-ext.xsd`, by adding a XSD `import` with `namespace` attribute only for each one - see *ID* column in table above for examples - like in [this example](../../blob/master/pdp-testutils/src/test/resources/pdp-ext.xsd). This *extension activation* XSD file is an XML schema that imports the schemas of all extensions you want to enable on the PDP. If all extensions are in `org.ow2.authzforce.core.pdp.impl` package, you do not need such a file; else if you don't have such a `pdp-ext.xsd` yet, just create one from the example.
+1. For each extension's schema imported in `pdp-ext.xsd`, add a `uri` entry mapping the namespace to the actual XML schema URL - see *XML schema URL* column in table above for examples - to the XML catalog file, e.g. `catalog.xml`, like in [this example](../../blob/master/pdp-testutils/src/test/resources/catalog.xml). If you don't have an XML catalog yet, just create one from the example.
+1. In PDP configuration file, e.g. `pdp.xml`, sets the `refPolicyProvider` element to the wanted Policy Provider's XML type - see *ID* column in previous table - and the `rootPolicyProvider` element to type `{http://authzforce.github.io/core/xmlns/pdp/5.0}StaticRefBasedRootPolicyProvider` in order to make the PDP's root policy provided by the `refPolicyProvider` itself, like in [this example](../../blob/master/pdp-testutils/src/test/resources/org/ow2/authzforce/core/pdp/testutil/test/pdp.xml). If you don't have a PDP configuration file, just create one from the example.
+1. Finally, in your code, in order to instantiate a PDP engine, use method `org.ow2.authzforce.core.pdp.impl.BasePdpEngine getInstance(final String confLocation, final String catalogLocation, final String extensionXsdLocation)` with aforementioned `pdp.xml`, `catalog.xml` and `pdp-ext.xsd` as `confLocation`, `catalogLocation`, and `extensionXsdLocation` arguments respectively.  
 
 <!--
-The AuthZForce project also provides a separate Policy Provider example, for testing and documentation purposes only.
-If you wish to make your own attribute provider, read on the next section.
+
 
 Making an Attribute Provider
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -131,37 +139,5 @@ TODO: mention the issue with unwanted generation of xacml objectfactory, to be e
 #. Run Maven ``package`` to produce a JAR from the Maven project.
 
 Now you have an Attribute Provider extension ready for integration into AuthZForce Server, as explained in the next section.
-
-
-Integrating an Attribute Provider into AuthZForce
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-This section assumes you have an Attribute Provider extension in form of a JAR, typically produced by the process in the previous section. 
-You may use AuthZForce PDP Core Tests JAR if you only wish to test the examples in this documentation. 
-This JAR is `available on Maven Central <http://repo1.maven.org/maven2/org/ow2/authzforce/authzforce-ce-core/5.0.2/authzforce-ce-core-5.0.2-tests.jar>`_.
-
-The steps to integrate the extension into the AuthZForce Server go as follows:
-
-#. Import your attribute provider XML schema into the XML schema file, say ``pdp-ext.xsd`` used as input to BasePdpEngine constructor, using ``namespace`` **only** (no ``schemaLocation``), 
-   like in the `example from Authzforce code <TO BE FILLED>`_
-   with this schema import for Authzforce ``TestAttributeProvider``:
-
-   .. code-block:: xml
-      :linenos:
-
-      <xs:import namespace="http://authzforce.github.io/core/xmlns/test/3" />
-
-#. Add a ``uri`` element to XML catalog file ``catalog.xml`` used as input parameter to BasePdpEngine constructor, with your attribute
-   Provider XML namespace as ``name`` attribute value, and, the location of your XML schema
-   file within the JAR, as ``uri`` attribute value, prefixed by ``classpath:``. For example, in the
-   `sample XML catalog from Authzforce source code <https://github.com/authzforce/server/blob/release-5.4.1/webapp/src/test/server.conf/authzforce-ce/catalog.xml>`_,
-   we add the following line for Authzforce ``TestAttributeProvider``:
-
-   .. code-block:: xml
-      :linenos:
-
-      <uri 
-       name="http://authzforce.github.io/core/xmlns/test/3" 
-       uri="classpath:org.ow2.authzforce.core.test.xsd"/>
 
 -->
