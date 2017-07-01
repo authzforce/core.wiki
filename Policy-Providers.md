@@ -23,11 +23,10 @@ If and only if the implementation class of the Policy Provider you want to use i
 1. In PDP configuration file, e.g. `pdp.xml`, sets the `refPolicyProvider` element to the wanted Policy Provider's XML type - see *ID* column in previous table - and the `rootPolicyProvider` element to type `{http://authzforce.github.io/core/xmlns/pdp/5.0}StaticRefBasedRootPolicyProvider` in order to make the PDP's root policy provided by the `refPolicyProvider` itself, like in [this example](../../blob/master/pdp-testutils/src/test/resources/org/ow2/authzforce/core/pdp/testutil/test/pdp.xml). If you don't have a PDP configuration file, just create one from the example.
 1. Finally, in your code, in order to instantiate a PDP engine, use method `org.ow2.authzforce.core.pdp.impl.BasePdpEngine getInstance(final String confLocation, final String catalogLocation, final String extensionXsdLocation)` with aforementioned `pdp.xml`, `catalog.xml` and `pdp-ext.xsd` as `confLocation`, `catalogLocation`, and `extensionXsdLocation` arguments respectively.  
 
+# Implementing new Policy Providers
+If the Policy Providers listed in table above do not satisfy you, you may implement your own.
+TODO: explain the process
 <!--
-
-
-Making an Attribute Provider
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The steps to make your own PDP Attribute Provider extension for AuthZForce go as follows:
 
