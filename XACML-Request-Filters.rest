@@ -1,15 +1,15 @@
-With AuthZForce *Request Filter* extensions, you can support new ways of processing XACML Requests before evaluation by the PDP engine (e.g. used for implementing [XACML v3.0 Multiple Decision Profile Version 1.0 - Repeated attribute categories](http://docs.oasis-open.org/xacml/3.0/multiple/v1.0/cs02/xacml-3.0-multiple-v1.0-cs02.html#_Toc388943334)).
+With AuthZForce *Request Filter* extensions, you can support new ways of processing XACML Requests before evaluation by the PDP engine (e.g. used for implementing `XACML v3.0 Multiple Decision Profile Version 1.0 - Repeated attribute categories (§3.3) <http://docs.oasis-open.org/xacml/3.0/multiple/v1.0/cs02/xacml-3.0-multiple-1.0-cs02.html#_Toc388943334>`_ ).
 
 Before you can use such extensions in Authzforce API,
 you must implement one or get it from a third party as such; 
 and then you deploy it on Authzforce server and enable it on a specific domain. 
 Beware that AuthZForce already provides a Request Filter implementing the functionality identified by 
 *urn:oasis:names:tc:xacml:3.0:profile:multiple:repeated-attribute-categories* 
-in `XACML v3.0 Multiple Decision Profile Version 1.0 (§3.3)`_. 
-More information in section `Policy Decision (PDP) Properties`_.
+in `XACML v3.0 Multiple Decision Profile Version 1.0 - Repeated attribute categories (§3.3)`_. 
+
 If you wish to make your own Request Filter extension, read on the next section.
 If you wish to test the example provided by AuthZForce or if you have another one ready for use, you may jump to the section 
-`Integrating a Request Filter extension into AuthZForce`_.
+`Enabling a Request Filter extension`_.
 
 TODO: mention natively supported Request Filters and give example.
 
