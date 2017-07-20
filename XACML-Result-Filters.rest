@@ -1,5 +1,5 @@
-With AuthZForce *Result Filter* extensions, you can support new ways of processing XACML Results after evaluation by the PDP engine (e.g. used for implementing [XACML v3.0 Multiple Decision Profile Version 1.0 - Requests for a combined decision](http://docs.oasis-open.org/xacml/3.0/xacml-3.0-multiple-v1-spec-cd-03-en.html#_Toc260837890)).
-.
+With AuthZForce *Result Filter* extensions, you can support new ways of processing XACML Results after evaluation by the PDP engine (e.g. used for implementing `XACML v3.0 Multiple Decision Profile Version 1.0 - Requests for a combined decision <http://docs.oasis-open.org/xacml/3.0/xacml-3.0-multiple-v1-spec-cd-03-en.html#_Toc260837890>`_ ).
+
 Before you can use such extensions in Authzforce API,
 you must implement one or get it from a third party as such. 
 The AuthZForce project also provides a separate Result Filter extension example for documentation and testing purposes.
