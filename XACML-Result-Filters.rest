@@ -5,7 +5,7 @@ you must implement one or get it from a third party as such.
 The AuthZForce project also provides a separate Result Filter extension example for documentation and testing purposes.
 If you wish to make your own Result Filter extension, read on the next section.
 If you wish to test the example provided by AuthZForce or if you have another one ready for use, you may jump to the section 
-`Integrating a Result Filter extension into AuthZForce`_.
+`Enabling a Result Filter extension on the PDP`_.
 
 TODO: mention natively supported result filter and example.
 
@@ -47,6 +47,6 @@ The steps to make your own Result Filter extension go as follows:
 
 Now you have a Result Filter extension ready for integration into AuthZForce, as explained in the next section.
 
-Enabling a Result Filter extension on a domain
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Enabling a Result Filter extension on the PDP
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Set the resultFilter attribute value of the pdp element in the PDP configuration file (XML) to the ID corresponding to your implementation.
