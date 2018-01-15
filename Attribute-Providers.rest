@@ -1,12 +1,12 @@
 These are PDP extensions that enable the PDP to get attributes from
 other sources than PEPs' requests. Such sources may be remote services, databases, etc. 
-The AuthZForce project also provides a separate Attribute Provider example, for testing and documentation purposes only.
+The AuthzForce project also provides a separate Attribute Provider example, for testing and documentation purposes only.
 If you wish to make your own attribute provider, read on the next section.
 
 Making an Attribute Provider
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The steps to make your own PDP Attribute Provider extension for AuthZForce go as follows:
+The steps to make your own PDP Attribute Provider extension for AuthzForce go as follows:
 
 #. Create a Maven project with ``jar`` packaging type.
 
@@ -16,13 +16,13 @@ The steps to make your own PDP Attribute Provider extension for AuthZForce go as
    `Java package naming conventions <https://docs.oracle.com/javase/tutorial/java/package/namingpkgs.html>`_. In this
    schema file, define an XML type for your attribute provider configuration format. This type must extend
    ``AbstractAttributeProvider`` from namespace ``http://authzforce.github.io/xmlns/pdp/ext/3``. You may use the
-   `schema of AuthZForce Test Attribute Provider <https://github.com/authzforce/core/blob/release-10.3.0/pdp-testutils/src/main/resources/org.ow2.authzforce.core.pdp.testutil.ext.xsd>`_
-   (used for AuthZForce unit tests only) as an example. In this example, the XSD filename is
+   `schema of AuthzForce Test Attribute Provider <https://github.com/authzforce/core/blob/release-10.3.0/pdp-testutils/src/main/resources/org.ow2.authzforce.core.pdp.testutil.ext.xsd>`_
+   (used for AuthzForce unit tests only) as an example. In this example, the XSD filename is
    ``org.ow2.authzforce.core.pdp.testutil.ext.xsd`` and the defined XML type extending ``AbstractAttributeProvider`` is
    ``TestAttributeProvider``.
 
 #. Copy the files ``bindings.xjb`` and ``catalog.xml``
-   `from Authzforce source code <https://github.com/authzforce/core/tree/release-10.3.0/pdp-engine/src/main/jaxb>`_ into the
+   `from AuthzForce source code <https://github.com/authzforce/core/tree/release-10.3.0/pdp-engine/src/main/jaxb>`_ into the
    ``src/main/jaxb`` folder (you have to create this folder first) of your Maven project.
 
 #. Add the following Maven dependency and build plugin configuration to your Maven POM:
@@ -86,7 +86,7 @@ The steps to make your own PDP Attribute Provider extension for AuthZForce go as
    folder ``target/generated-sources/xjc``, one of which corresponds to your attribute provider XML type defined in the
    second step, therefore has the same name and also extends
    ``org.ow2.authzforce.xmlns.pdp.ext.AbstractAttributeProvider`` class corresponding to ``AbstractAttributeProvider``
-   type in the XML schema. For example, in the case of the Authzforce *Test Attribute Provider* aforementioned, the corresponding generated class is
+   type in the XML schema. For example, in the case of the AuthzForce *Test Attribute Provider* aforementioned, the corresponding generated class is
    ``org.ow2.authzforce.core.pdp.testutil.ext.xmlns.TestAttributeProvider``. In your case and in general, we will refer to it as your
    *Attribute Provider Model Class*.
 
@@ -114,21 +114,21 @@ The steps to make your own PDP Attribute Provider extension for AuthZForce go as
 
 #. Run Maven ``package`` to produce a JAR from the Maven project.
 
-Now you have an Attribute Provider extension ready for integration into AuthZForce Server, as explained in the next section.
+Now you have an Attribute Provider extension ready for integration into AuthzForce Server, as explained in the next section.
 
 
-Integrating an Attribute Provider into AuthZForce
+Integrating an Attribute Provider into AuthzForce
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This section assumes you have an Attribute Provider extension in form of a JAR, typically produced by the process in the previous section. 
-You may use AuthZForce PDP Core Tests JAR if you only wish to test the examples in this documentation. 
-This JAR is `available on Maven Central <http://repo1.maven.org/maven2/org/ow2/authzforce/authzforce-ce-core/10.3.0/authzforce-ce-core-pdp-testutils-10.3.0.jar>`_.
+You may use AuthzForce PDP Core Tests JAR if you only wish to test the examples in this documentation. 
+This JAR is `available on Maven Central <http://repo1.maven.org/maven2/org/ow2/authzforce/authzforce-ce-core-pdp-testutils/10.3.0/authzforce-ce-core-pdp-testutils-10.3.0.jar>`_.
 
-The steps to integrate the extension into the AuthZForce Server go as follows:
+The steps to integrate the extension into the AuthzForce Server go as follows:
 
 #. Import your attribute provider XML schema into the XML schema file, say ``pdp-ext.xsd`` used as input to BasePdpEngine constructor, using ``namespace`` **only** (no ``schemaLocation``), 
-   like in the `example from Authzforce code <TO BE FILLED>`_
-   with this schema import for Authzforce ``TestAttributeProvider``:
+   like in the `example from AuthzForce code <TO BE FILLED>`_
+   with this schema import for AuthzForce ``TestAttributeProvider``:
 
    ```xml
       <xs:import namespace="http://authzforce.github.io/core/xmlns/test/3" />
@@ -137,11 +137,9 @@ The steps to integrate the extension into the AuthZForce Server go as follows:
 #. Add a ``uri`` element to XML catalog file ``catalog.xml`` used as input parameter to BasePdpEngine constructor, with your attribute
    Provider XML namespace as ``name`` attribute value, and, the location of your XML schema
    file within the JAR, as ``uri`` attribute value, prefixed by ``classpath:``. For example, in the
-   `sample XML catalog from Authzforce source code <https://github.com/authzforce/server/blob/release-5.4.1/webapp/src/test/server.conf/authzforce-ce/catalog.xml>`_,
-   we add the following line for Authzforce ``TestAttributeProvider``:
+   `sample XML catalog from AuthzForce source code <https://github.com/authzforce/core/blob/release-10.3.0/pdp-testutils/src/test/resources/catalog.xml>`_,
+   we add the following line for AuthzForce ``TestAttributeProvider``:
 
    ```xml
-      <uri 
-       name="http://authzforce.github.io/core/xmlns/test/3" 
-       uri="classpath:org.ow2.authzforce.core.test.xsd"/>
+      <uri name="http://authzforce.github.io/core/xmlns/test/3" uri="classpath:org.ow2.authzforce.core.pdp.testutil.ext.xsd" />
    ```
