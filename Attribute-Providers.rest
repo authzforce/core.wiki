@@ -80,7 +80,7 @@ The steps to make your own PDP Attribute Provider extension for AuthZForce go as
       ...
    ```
 
-TODO: mention the issue with unwanted generation of xacml objectfactory, to be excluded from jar.
+   TODO: mention the issue with unwanted generation of xacml objectfactory, to be excluded from jar.
 
 #. Run Maven ``generate-sources``. This will generate the JAXB-annotated class(es) from the XML schema into the
    folder ``target/generated-sources/xjc``, one of which corresponds to your attribute provider XML type defined in the
