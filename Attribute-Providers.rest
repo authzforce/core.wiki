@@ -27,9 +27,7 @@ The steps to make your own PDP Attribute Provider extension for AuthZForce go as
 
 #. Add the following Maven dependency and build plugin configuration to your Maven POM:
   
-   .. code-block:: xml
-      :linenos:
- 
+   ```xml
       ...
       <dependencies>
        <dependency>
@@ -80,6 +78,7 @@ The steps to make your own PDP Attribute Provider extension for AuthZForce go as
        </plugins>
       </build>
       ...
+   ```
 
 TODO: mention the issue with unwanted generation of xacml objectfactory, to be excluded from jar.
 
@@ -131,10 +130,9 @@ The steps to integrate the extension into the AuthZForce Server go as follows:
    like in the `example from Authzforce code <TO BE FILLED>`_
    with this schema import for Authzforce ``TestAttributeProvider``:
 
-   .. code-block:: xml
-      :linenos:
-
+   ```xml
       <xs:import namespace="http://authzforce.github.io/core/xmlns/test/3" />
+   ```
 
 #. Add a ``uri`` element to XML catalog file ``catalog.xml`` used as input parameter to BasePdpEngine constructor, with your attribute
    Provider XML namespace as ``name`` attribute value, and, the location of your XML schema
@@ -142,10 +140,8 @@ The steps to integrate the extension into the AuthZForce Server go as follows:
    `sample XML catalog from Authzforce source code <https://github.com/authzforce/server/blob/release-5.4.1/webapp/src/test/server.conf/authzforce-ce/catalog.xml>`_,
    we add the following line for Authzforce ``TestAttributeProvider``:
 
-   .. code-block:: xml
-      :linenos:
-
+   ```xml
       <uri 
        name="http://authzforce.github.io/core/xmlns/test/3" 
        uri="classpath:org.ow2.authzforce.core.test.xsd"/>
-
+   ```
