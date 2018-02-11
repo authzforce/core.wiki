@@ -1,10 +1,12 @@
-The XACML 3.0 Core standard allows to use extra policy/rule combining algorithms not defined in the standard. 
-Before you can use such algorithms in Authzforce,
-you must implement and provide it as an Combining Algorithm extension, or get it from a third party as such. 
-The AuthZForce project also provides a separate Combining Algorithm extension example for documentation and testing purposes.
+AuthzForce supports all the non-deprecated policy and rule combining algorithms defined in XACML 3.0 core and Additional Combining Algorithms Profile specification.
+
+However, the XACML 3.0 Core standard allows to use extra policy/rule combining algorithms not defined in the standards. 
+In order to use extra algorithms in AuthzForce,
+you must implement and provide it as a Combining Algorithm extension, or get it from a third party as such. 
+The AuthzForce project also provides a separate Combining Algorithm extension example for documentation and testing purposes.
 If you wish to make your own Combining Algorithm extension, read on the next section.
-If you wish to test the example provided by AuthZForce or if you have another one ready for use, you may jump to the section 
-`Integrating a Combining Algorithm extension into AuthZForce`_.
+If you wish to test the example provided by AuthzForce or if you have another one ready for use, you may jump to the section 
+`Integrating a Combining Algorithm extension into AuthzForce`_.
 
 Making a Combining Algorithm extension
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -36,7 +38,7 @@ The steps to make your own Combining Algorithm extension go as follows:
      i.e. combining policies and rules equally. 
      For example, although the XACML standard specifies two distinct identifiers for the policy combining version and rule combining version of
      the *deny-unless-permit* algorithm, the normative algorithm specification in pseudo-code is the same, 
-     and is actually implemented by one single Java class in AuthZForce. 
+     and is actually implemented by one single Java class in AuthForce. 
      We strongly recommend this type parameter for your implementation as it makes it more generic and maximizes its reuse.  
    * ``org.ow2.authzforce.core.pdp.api.policy.PolicyEvaluator`` for a policy-only combining algorithm, 
      e.g. the XACML Core standard *only-one-applicable* algorithm, or
@@ -55,13 +57,13 @@ The steps to make your own Combining Algorithm extension go as follows:
    
 #. Run Maven ``package`` to produce a JAR from the Maven project.
 
-Now you have a Combining Algorithm extension ready for integration into AuthZForce Server, as explained in the next section.
+Now you have a Combining Algorithm extension ready for integration into AuthzForce Server, as explained in the next section.
 
-Integrating a Combining Algorithm extension into AuthZForce
+Integrating a Combining Algorithm extension into AuthzForce
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This section assumes you have a Combining Algorithm extension in form of a JAR, typically produced by the process described in the previous section. 
-You may use AuthZForce PDP Core Tests JAR if you only wish to test the examples in this documentation. 
+You may use AuthzForce PDP Core Tests JAR if you only wish to test the examples in this documentation. 
 This JAR is `available on Maven Central <http://repo1.maven.org/maven2/org/ow2/authzforce/authzforce-ce-core/5.0.2/authzforce-ce-core-5.0.2-tests.jar>`_.
 
 Enabling a Combining Algorithm extension on AuthzForce
