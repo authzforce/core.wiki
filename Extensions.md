@@ -7,4 +7,4 @@ You can extend AuthzForce Core with various types of extensions (aka plugins), t
 * [XACML Request Filters](XACML-Request-Filters): support new ways of processing XACML Requests before evaluation by the PDP engine;
 * [XACML Result Filters](XACML-Result-Filters): support new ways of processing XACML Results after evaluation by the PDP engine;
 * [Decision Caches](Decision-Caches): support caching of XACML decision Results, allowing the PDP to skip evaluation and retrieve XACML decisions from cache for recurring XACML Requests;
-* [HashMap/HashSet implementations](Map-based-Collections): use different map-based collection (HashMap, HashSet...) implementations, e.g. to get different performance results.
+* [HashMap/HashSet implementations](Hashed-Collections): use different map-based collection (HashMap, HashSet...) implementations, e.g. to get different performance results.
