@@ -75,8 +75,8 @@ This section assumes you have an Attribute Datatype extension in form of a JAR, 
 You may use AuthzForce PDP Core Tests JAR if you only wish to test the examples in this documentation. 
 This JAR is `available on Maven Central <http://repo1.maven.org/maven2/org/ow2/authzforce/authzforce-ce-core-pdp-testutils/11.0.0/>`_.
 
-Enabling an Attribute Datatype extension on AuthzForce
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Enabling an Attribute Datatype extension in AuthzForce PDP
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Add an attributeDatatype element - with the identifier corresponding to your implementation as value - to the pdp element in the PDP configuration file (XML).
 
