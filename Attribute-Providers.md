@@ -143,7 +143,7 @@ The steps to enable the PDP to use the Attribute Provider go as follows:
 ## Initialization 
 The PDP is initialized with attribute providers based on the 'attributeProvider' elements in the PDP (XML) configuration, if there is any. (You can also do it programmatically if you really need to, but it is rather for more advanced users.) As the [XML schema](https://github.com/authzforce/core/blob/master/pdp-engine/src/main/resources/pdp.xsd) says, there may be zero, one or many of these. Indeed, using Attribute Providers is not mandatory. They are unnecessary if you expect all attributes to be provided in the requests (from PEP), or computed directly by the PDP like the current date/time as I mention in the next paragraph.
 
-There is a special case for the standard current date/time attributes (§10.2.5 of XACML spec):
+There is a special case for the standard current date/time attributes (§10.2.5 of [XACML spec](http://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html)):
 - If and only if the PDP configuration has the `standardEnvAttributeSource` set to `PDP_ONLY`, the PDP will always provide the current date/time attributes on its own (internally) for each request.
 - If set to `REQUEST_ELSE_PDP`, same thing but only if the attribute is not present in the request.
 - Else the PDP never provides it on its own.
@@ -151,7 +151,7 @@ There is a special case for the standard current date/time attributes (§10.2.5 
 Attribute providers implement Java interface [CloseableNamedAttributeProvider](javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/CloseableNamedAttributeProvider.html); and during initialization, the PDP constructor calls method `getProvidedAttributes()` (defined by superinterface `NamedAttributeProvider`) on each one, in order to know which attributes it supports / can provide. Therefore, at the end of initialization, the PDP knows which attribute provider to call depending on the attribute it needs. (This avoids looping over all of them every time until it finds the good one.)
 
 ## Request evaluation 
-After the PDP is initialized, it is ready to handle xacml requests.
+After the PDP is initialized, it is ready to handle XACML requests.
 For each request, the PDP initializes a *request context* (represented by Java class [EvaluationContext](http://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/EvaluationContext.html)) and puts in it all request attributes, and the current date/time attributes if necessary, depending on the `standardEnvAttributeSource` configuration parameter mentioned previously, and whether these attributes are in the request already. Then begins the evaluation of the request against the policy (XACML Policy or PolicySet). During the evaluation, the PDP will query Attribute Providers - calling their method [get](http://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/AttributeProvider.html#get-org.ow2.authzforce.core.pdp.api.AttributeFqn-org.ow2.authzforce.core.pdp.api.value.Datatype-org.ow2.authzforce.core.pdp.api.EvaluationContext-) (...) in the following cases:
 
 1. The PDP comes upon an `AttributeDesignator` and cannot find a matching attribute in the current *request context*.
