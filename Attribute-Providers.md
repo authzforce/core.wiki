@@ -142,7 +142,7 @@ The steps to enable the PDP to use the Attribute Provider go as follows:
 
 # How the PDP uses Attribute Providers
 ## Initialization 
-The PDP is initialized with attribute providers based on the 'attributeProvider' elements in the PDP (XML) configuration, if there is any. (You can also do it programmatically if you really need to, but it is rather for more advanced users.) As the [XML schema](https://github.com/authzforce/core/blob/master/pdp-engine/src/main/resources/pdp.xsd) says, there may be zero, one or many of these. Indeed, using Attribute Providers is not mandatory. They are unnecessary if you expect all attributes to be provided in the requests (from PEP), or computed directly by the PDP like the current date/time as I mention in the next paragraph.
+The PDP is initialized with attribute providers based on the `attributeProvider` elements in the PDP (XML) configuration, if there is any. (You can also do it programmatically if you really need to, but it is rather for more advanced users.) As the [XML schema](https://github.com/authzforce/core/blob/master/pdp-engine/src/main/resources/pdp.xsd) says, there may be zero, one or many of these. Indeed, using Attribute Providers is not mandatory. They are unnecessary if you expect all attributes to be provided in the requests (from PEP), or computed directly by the PDP like the current date/time as I mention in the next paragraph.
 
 There is a special case for the standard current date/time attributes (§10.2.5 of [XACML spec](http://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html)):
 - If and only if the PDP configuration has the `standardEnvAttributeSource` set to `PDP_ONLY`, the PDP will always provide the current date/time attributes on its own (internally) for each request.
