@@ -1,7 +1,8 @@
 These are PDP extensions that enable the PDP to get attributes from
 other sources than PEPs' requests. Such sources may be remote services, databases, etc. 
 The AuthzForce project also provides a separate Attribute Provider example, for testing and documentation purposes only.
-If you wish to make your own attribute provider, read on the next section.
+If you wish to make your own attribute provider, read on the section [Making an Attribute Provider](#making-an-attribute-provider).
+If you wish to understand in details how the PDP loads and uses Attribute Providers during initialization and policy evaluation for each request, see the section [How the PDP uses Attribute Providers](#How-the-PDP-uses-Attribute-Providers).
 
 # Making an Attribute Provider
 
@@ -111,7 +112,7 @@ The steps to make your own PDP Attribute Provider extension for AuthzForce go as
 Now you have an Attribute Provider extension ready for use by AuthzForce PDP engine, as explained in the next section.
 
 
-# Using Attribute Providers
+# Enabling Attribute Providers on the PDP
 
 This section assumes you have an Attribute Provider extension in form of a JAR, typically produced by the process in the previous section. 
 You may use AuthzForce PDP Core Tests JAR if you only wish to test the examples in this documentation. 
@@ -137,3 +138,24 @@ The steps to enable the PDP to use the Attribute Provider go as follows:
 
 1. In PDP configuration file that will be used as *confLocation* argument to method `PdpEngineConfiguration#getInstance(String,String,String)`, e.g. `pdp.xml`, add an `attributeProvider` element with the Attribute Provider's XML type as defined in its XML schema. How to add the element exactly is defined by [PDP configuration schema](https://github.com/authzforce/core/blob/master/pdp-engine/src/main/resources/pdp.xsd). If you don't have a PDP configuration file, just create one from [the test example](https://github.com/authzforce/core/blob/master/pdp-testutils/src/test/resources/org/ow2/authzforce/core/pdp/testutil/test/pdp.xml).
 1. Finally, in your code, in order to instantiate a PDP engine, use method `org.ow2.authzforce.core.pdp.impl.PdpEngineConfiguration#getInstance(confLocation, catalogLocation, extensionXsdLocation)` with aforementioned `pdp.xml`, `catalog.xml` and `pdp-ext.xsd` as `confLocation`, `catalogLocation`, and `extensionXsdLocation` arguments respectively. Then refer to the [Java API section of the README](https://github.com/authzforce/core/blob/master/README.md#evaluating-requests-in-authzforce-native-api-most-efficient) for more information.
+
+# How the PDP uses Attribute Providers
+## Initialization 
+The PDP is initialized with attribute providers based on the 'attributeProvider' elements in the PDP (XML) configuration, if there is any. (You can also do it programmatically if you really need to, but it is rather for more advanced users.) As the [XML schema](https://github.com/authzforce/core/blob/master/pdp-engine/src/main/resources/pdp.xsd) says, there may be zero, one or many of these. Indeed, using Attribute Providers is not mandatory. They are unnecessary if you expect all attributes to be provided in the requests (from PEP), or computed directly by the PDP like the current date/time as I mention in the next paragraph.
+
+There is a special case for the standard current date/time attributes (§10.2.5 of XACML spec):
+- If and only if the PDP configuration has the `standardEnvAttributeSource` set to `PDP_ONLY`, the PDP will always provide the current date/time attributes on its own (internally) for each request.
+- If set to `REQUEST_ELSE_PDP`, same thing but only if the attribute is not present in the request.
+- Else the PDP never provides it on its own.
+
+Attribute providers implement Java interface [CloseableNamedAttributeProvider](javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/CloseableNamedAttributeProvider.html); and during initialization, the PDP constructor calls method `getProvidedAttributes()` (defined by superinterface `NamedAttributeProvider`) on each one, in order to know which attributes it supports / can provide. Therefore, at the end of initialization, the PDP knows which attribute provider to call depending on the attribute it needs. (This avoids looping over all of them every time until it finds the good one.)
+
+## Request evaluation 
+After the PDP is initialized, it is ready to handle xacml requests.
+For each request, the PDP initializes a *request context* (represented by Java class [EvaluationContext](http://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/EvaluationContext.html)) and puts in it all request attributes, and the current date/time attributes if necessary, depending on the `standardEnvAttributeSource` configuration parameter mentioned previously, and whether these attributes are in the request already. Then begins the evaluation of the request against the policy (XACML Policy or PolicySet). During the evaluation, the PDP will query Attribute Providers - calling their method [get](http://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/AttributeProvider.html#get-org.ow2.authzforce.core.pdp.api.AttributeFqn-org.ow2.authzforce.core.pdp.api.value.Datatype-org.ow2.authzforce.core.pdp.api.EvaluationContext-) (...) in the following cases:
+
+1. The PDP comes upon an `AttributeDesignator` and cannot find a matching attribute in the current *request context*.
+1. The PDP comes upon an `AttributeSelector` with a `ContextSelectorId` and cannot find a matching attribute in the current *request context*.
+1. An attribute provider is being called but requires/depends on another attribute X to proceed, and X cannot be found in the current *request context*. This is the edge case. For example, the PDP is calling an Attribute Provider to get the subject role attribute. But this Attribute Provider needs the subject ID attribute in order to find the subject role. However, there is no subject ID in the request context (again, this is an edge case just for example). Therefore it calls another Attribute Provider that can provide the subject ID based on the MAC address attribute (assuming there is a one-to-one relationship between the two), and this time the MAC address happens to be in the request context. All's well that ends well.
+
+In all cases, the new attribute (category, ID...) is added to the request context with the result returned by [AttributeProvider#get(...)](http://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/AttributeProvider.html#get-org.ow2.authzforce.core.pdp.api.AttributeFqn-org.ow2.authzforce.core.pdp.api.value.Datatype-org.ow2.authzforce.core.pdp.api.EvaluationContext-) as value, so that it can be retrieved from there directly if needed again.
