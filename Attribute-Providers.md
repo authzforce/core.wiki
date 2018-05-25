@@ -1,7 +1,8 @@
 These are PDP extensions that enable the PDP to get attributes from
 other sources than PEPs' requests. Such sources may be remote services, databases, etc. 
-The AuthzForce project also provides a separate Attribute Provider example, for testing and documentation purposes only.
-If you wish to make your own attribute provider, read on the section [Making an Attribute Provider](#making-an-attribute-provider).
+
+If you wish to make your own attribute provider, read on the section [Making an Attribute Provider](#making-an-attribute-provider). The AuthzForce project also provides a separate Attribute Provider example, but only for testing and documentation purposes.
+
 If you wish to understand in details how the PDP loads and uses Attribute Providers during initialization and policy evaluation for each request, see the section [How the PDP uses Attribute Providers](#how-the-pdp-uses-attribute-providers).
 
 # Making an Attribute Provider
