@@ -110,7 +110,7 @@ Now you have an Attribute Provider extension ready for use by AuthzForce PDP eng
 
 This section assumes you have an Attribute Provider extension in form of a JAR, typically produced by the process in the previous section. 
 You may use AuthzForce PDP Core Tests JAR if you only wish to test the examples in this documentation. 
-This JAR is [available on Maven Central](http://repo1.maven.org/maven2/org/ow2/authzforce/authzforce-ce-core-pdp-testutils/10.3.0/authzforce-ce-core-pdp-testutils-10.3.0.jar).
+This JAR is [available on Maven Central](http://repo1.maven.org/maven2/org/ow2/authzforce/authzforce-ce-core-pdp-testutils/13.2.0/authzforce-ce-core-pdp-testutils-13.2.0.jar).
 
 The steps to enable the PDP to use the Attribute Provider go as follows:
 1. Make sure the JAR containing your Attribute Provider implementation with schema file, and its own dependencies, if any, are on the classpath.
