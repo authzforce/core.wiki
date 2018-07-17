@@ -46,21 +46,14 @@ The steps to make your own PDP Attribute Provider extension for AuthzForce go as
         <plugin>
          <groupId>org.jvnet.jaxb2.maven2</groupId>
          <artifactId>maven-jaxb2-plugin</artifactId>
-         <version>0.13.0</version>
+         <version>0.14.0</version>
          <configuration>
           <debug>false</debug>
           <strict>false</strict>
-          <verbose>false</verbose>
+          <verbose>true</verbose>
           <removeOldOutput>true</removeOldOutput>
           <extension>true</extension>
-          <useDependenciesAsEpisodes>false</useDependenciesAsEpisodes>
-          <episodes>
-           <episode>
-            <groupId>org.ow2.authzforce</groupId>
-            <artifactId>authzforce-ce-pdp-ext-model</artifactId>
-            <version>7.2.0</version>
-           </episode>
-          </episodes>
+          <useDependenciesAsEpisodes>true</useDependenciesAsEpisodes>
           <catalog>src/main/jaxb/catalog.xml</catalog>
           <bindingDirectory>src/main/jaxb</bindingDirectory>
           <schemaDirectory>src/main/resources</schemaDirectory>
