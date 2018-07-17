@@ -36,7 +36,7 @@ If the Policy Providers listed in table above are not enough for you, you may pr
         <groupId>org.ow2.authzforce</groupId>
         <artifactId>authzforce-ce-core-pdp-api</artifactId>
         <!-- WARNING: make sure this version matches the version used by your authzforce-ce-core-pdp-engine JAR version, as mentioned in its Maven POM file. -->
-        <version>11.0.0</version>
+        <version>15.0.0</version>
        </dependency>
        ...
       </dependencies> 
@@ -49,7 +49,7 @@ If the Policy Providers listed in table above are not enough for you, you may pr
        <plugin>
             <groupId>org.jvnet.jaxb2.maven2</groupId>
             <artifactId>maven-jaxb2-plugin</artifactId>
-            <version>0.13.0</version>
+            <version>0.14.0</version>
             <configuration>
                <!-- debug=true will generate JAXBDebug class. More info: https://github.com/highsource/maven-jaxb2-plugin/wiki/Miscellaneous -->
                <debug>false</debug>
@@ -57,13 +57,7 @@ If the Policy Providers listed in table above are not enough for you, you may pr
                <verbose>true</verbose>
                <removeOldOutput>true</removeOldOutput>
                <extension>true</extension>
-               <useDependenciesAsEpisodes>false</useDependenciesAsEpisodes>
-               <episodes>
-                  <episode>
-                     <groupId>org.ow2.authzforce</groupId>
-                     <artifactId>authzforce-ce-pdp-ext-model</artifactId>
-                  </episode>
-               </episodes>
+               <useDependenciesAsEpisodes>true</useDependenciesAsEpisodes>
                <catalog>src/main/jaxb/catalog.xml</catalog>
                <bindingDirectory>src/main/jaxb</bindingDirectory>
                <bindingIncludes>
@@ -86,7 +80,7 @@ TODO: mention the issue with unwanted generation of xacml objectfactory, to be e
         <groupId>org.ow2.authzforce</groupId>
         <artifactId>authzforce-ce-core-pdp-api</artifactId>
         <!-- WARNING: make sure this version matches the version used by your authzforce-ce-core-pdp-engine JAR version, as mentioned in its Maven POM file. -->
-        <version>11.0.0</version>
+        <version>15.0.0</version>
        </dependency>
    ```
 
