@@ -83,7 +83,7 @@ The steps to make your own PDP Attribute Provider extension for AuthzForce go as
    *Attribute Provider Model Class*.
 
 1. Create your Attribute Provider factory and concrete implementation class (as in the *Factory* design pattern). The factory class must be public, and extend
-   `org.ow2.authzforce.core.pdp.api.CloseableNamedAttributeProvider.FactoryBuilder<APM>`, where `APM` stands for
+   [CloseableNamedAttributeProvider.FactoryBuilder](https://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/CloseableNamedAttributeProvider.FactoryBuilder.html)`<APM>`, where `APM` stands for
    your *Attribute Provider Model Class*; and the factory class must have a public no-argument constructor or no constructor. You may use the
    [AuthzForce TestAttributeProvider implementation class](https://github.com/authzforce/core/blob/master/pdp-testutils/src/main/java/org/ow2/authzforce/core/pdp/testutil/ext/TestAttributeProvider.java)
    (used for AuthzForce unit tests only) as an example. In this example, the static nested class `Factory` is the one
@@ -142,7 +142,7 @@ There is a special case for the standard current date/time attributes (§10.2.5 
 - If set to `REQUEST_ELSE_PDP`, same thing but only if the attribute is not present in the request.
 - Else the PDP never provides it on its own.
 
-Attribute providers implement Java interface [CloseableNamedAttributeProvider](javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/CloseableNamedAttributeProvider.html); and during initialization, the PDP constructor calls method `getProvidedAttributes()` (defined by superinterface `NamedAttributeProvider`) on each one, in order to know which attributes it supports / can provide. Therefore, at the end of initialization, the PDP knows which attribute provider to call depending on the attribute it needs. (This avoids looping over all of them every time until it finds the good one.)
+Attribute providers implement Java interface [CloseableNamedAttributeProvider](http://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/CloseableNamedAttributeProvider.html); and during initialization, the PDP constructor calls method `getProvidedAttributes()` (defined by superinterface `NamedAttributeProvider`) on each one, in order to know which attributes it supports / can provide. Therefore, at the end of initialization, the PDP knows which attribute provider to call depending on the attribute it needs. (This avoids looping over all of them every time until it finds the good one.)
 
 ## Request evaluation 
 After the PDP is initialized, it is ready to handle XACML requests.
