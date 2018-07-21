@@ -83,15 +83,15 @@ The steps to make your own PDP Attribute Provider extension for AuthzForce go as
    *Attribute Provider Model Class*.
 
 1. Create your Attribute Provider factory and concrete implementation class (as in the *Factory* design pattern). The factory class must be public, and extend
-   `org.ow2.authzforce.core.pdp.api.CloseableDesignatedAttributeProvider.FactoryBuilder<APM>`, where `APM` stands for
+   `org.ow2.authzforce.core.pdp.api.CloseableNamedAttributeProvider.FactoryBuilder<APM>`, where `APM` stands for
    your *Attribute Provider Model Class*; and the factory class must have a public no-argument constructor or no constructor. You may use the
    [AuthzForce TestAttributeProvider implementation class](https://github.com/authzforce/core/blob/master/pdp-testutils/src/main/java/org/ow2/authzforce/core/pdp/testutil/ext/TestAttributeProvider.java)
    (used for AuthzForce unit tests only) as an example. In this example, the static nested class `Factory` is the one
-   extending `CloseableDesignatedAttributeProvider.FactoryBuilder<TestAttributeProvider>`. Such a class has a factory
-   method `getInstance(APM config, ...)` (`getInstance(TestAttributeProvider conf, ...)` in the example) that, from an
+   extending `CloseableNamedAttributeProvider.FactoryBuilder<org.ow2.authzforce.core.pdp.testutil.ext.xmlns.TestAttributeProvider>`. Such a class has a factory
+   method `getInstance(APM config, ...)` (`getInstance(org.ow2.authzforce.core.pdp.testutil.ext.xmlns.TestAttributeProvider conf, ...)` in the example) that, from an
    instance of your `APM` representing the XML input (`org.ow2.authzforce.core.pdp.testutil.ext.xmlns.TestAttributeProvider` in the example), creates an instance
-   of your Attribute Provider implementation class (`org.ow2.authzforce.core.pdp.testutil.ext.TestAttributeProvider` in the example). Indeed, your Attribute Provider implementation class must implement the interface `CloseableDesignatedAttributeProvider` (package `org.ow2.authzforce.core.pdp.api`). To facilitate the implementation process, 
-   instead of implementing this interface directly, you should extend `BaseDesignatedAttributeProvider` (same package) in your implementation class, whenever possible. This class already implements the required interface. There are cases where it is not possible; for instance, since `BaseDesignatedAttributeProvider` is an abstract class, if your implementation needs to extend another abstract class, you have no choice but to implement the interface directly, because a Java class cannot extend multiple abstract classes. In any case, as mandated by the interface, your implementation class must implement the method
+   of your Attribute Provider implementation class (`org.ow2.authzforce.core.pdp.testutil.ext.TestAttributeProvider` in the example). Indeed, your Attribute Provider implementation class must implement the interface  [CloseableNamedAttributeProvider](https://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/CloseableNamedAttributeProvider.html). To facilitate the implementation process, 
+   instead of implementing this interface directly, you should extend [BaseNamedAttributeProvider](https://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/BaseNamedAttributeProvider.html) in your implementation class, whenever possible. This class already implements the required interface. There are cases where it is not possible; for instance, since [BaseNamedAttributeProvider](https://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/BaseNamedAttributeProvider.html) is an abstract class, if your implementation needs to extend another abstract class, you have no choice but to implement the interface directly, because a Java class cannot extend multiple abstract classes. In any case, as mandated by the interface, your implementation class must implement the method
    `get(attributeFQN, datatype, context)` in charge of actually retrieving the extra attributes
    (`TestAttributeProvider#get(...)` in the example). The `attributeFQN` identifies an XACML attribute's fully qualified name, i.e. category, ID and optional Issuer that the PDP is requesting from your attribute provider; the `datatype` is the expected attribute datatype; and `context` is the request context, including the content from the current XACML Request and possibly extra attributes retrieved so far by other Attribute Providers.
 
@@ -110,7 +110,7 @@ Now you have an Attribute Provider extension ready for use by AuthzForce PDP eng
 
 This section assumes you have an Attribute Provider extension in form of a JAR, typically produced by the process in the previous section. 
 You may use AuthzForce PDP Core Tests JAR if you only wish to test the examples in this documentation. 
-This JAR is [available on Maven Central](http://repo1.maven.org/maven2/org/ow2/authzforce/authzforce-ce-core-pdp-testutils/13.2.0/authzforce-ce-core-pdp-testutils-13.2.0.jar).
+This JAR is [available on Maven Central](http://repo1.maven.org/maven2/org/ow2/authzforce/authzforce-ce-core-pdp-testutils/). Use the same version as `authzforce-ce-core-pdp-engine`.
 
 The steps to enable the PDP to use the Attribute Provider go as follows:
 1. Make sure the JAR containing your Attribute Provider implementation with schema file, and its own dependencies, if any, are on the classpath.
@@ -131,7 +131,7 @@ The steps to enable the PDP to use the Attribute Provider go as follows:
    ```
 
 1. In PDP configuration file that will be used as *confLocation* argument to method `PdpEngineConfiguration#getInstance(String,String,String)`, e.g. `pdp.xml`, add an `attributeProvider` element with the Attribute Provider's XML type as defined in its XML schema. How to add the element exactly is defined by [PDP configuration schema](https://github.com/authzforce/core/blob/master/pdp-engine/src/main/resources/pdp.xsd). If you don't have a PDP configuration file, just create one from [the test example](https://github.com/authzforce/core/blob/master/pdp-testutils/src/test/resources/org/ow2/authzforce/core/pdp/testutil/test/pdp.xml).
-1. Finally, in your code, in order to instantiate a PDP engine, use method `org.ow2.authzforce.core.pdp.impl.PdpEngineConfiguration#getInstance(confLocation, catalogLocation, extensionXsdLocation)` with aforementioned `pdp.xml`, `catalog.xml` and `pdp-ext.xsd` as `confLocation`, `catalogLocation`, and `extensionXsdLocation` arguments respectively. Then refer to the [Java API section of the README](https://github.com/authzforce/core/blob/master/README.md#evaluating-requests-in-authzforce-native-api-most-efficient) for more information.
+1. Finally, in your code, in order to instantiate a PDP engine, use method `PdpEngineConfiguration#getInstance(confLocation, catalogLocation, extensionXsdLocation)` with aforementioned `pdp.xml`, `catalog.xml` and `pdp-ext.xsd` as `confLocation`, `catalogLocation`, and `extensionXsdLocation` arguments respectively. Then refer to the [Java API section of the README](https://github.com/authzforce/core/blob/master/README.md#evaluating-requests-in-authzforce-native-api-most-efficient) for more information.
 
 # How the PDP uses Attribute Providers
 ## Initialization 
