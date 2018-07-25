@@ -130,7 +130,30 @@ The steps to enable the PDP to use the Attribute Provider go as follows:
       <uri name="http://authzforce.github.io/core/xmlns/test/3" uri="classpath:org.ow2.authzforce.core.pdp.testutil.ext.xsd" />
    ```
 
-1. In PDP configuration file that will be used as *confLocation* argument to method `PdpEngineConfiguration#getInstance(String,String,String)`, e.g. `pdp.xml`, add an `attributeProvider` element with the Attribute Provider's XML type as defined in its XML schema. How to add the element exactly is defined by [PDP configuration schema](https://github.com/authzforce/core/blob/master/pdp-engine/src/main/resources/pdp.xsd). If you don't have a PDP configuration file, just create one from [the test example](https://github.com/authzforce/core/blob/master/pdp-testutils/src/test/resources/org/ow2/authzforce/core/pdp/testutil/test/pdp.xml).
+1. In PDP configuration file that will be used as *confLocation* argument to method `PdpEngineConfiguration#getInstance(String,String,String)`, e.g. `pdp.xml`, add an `attributeProvider` element with the Attribute Provider's XML type as defined in its XML schema. How to add the element exactly is defined by [PDP configuration schema](https://github.com/authzforce/core/blob/master/pdp-engine/src/main/resources/pdp.xsd). If you don't have a PDP configuration file, here is an example for the TestAttributeProvider:
+   ```xml
+   <?xml version="1.0" encoding="UTF-8"?>
+   <pdp xmlns="http://authzforce.github.io/core/xmlns/pdp/6.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"     version="6.0.0">
+   ...
+   <attributeProvider 
+      id="test" 
+      xmlns:test="http://authzforce.github.io/core/xmlns/test/3" 
+      xsi:type="test:TestAttributeProvider"
+      xmlns:xacml="urn:oasis:names:tc:xacml:3.0:core:schema:wd-17" >
+	<xacml:Attributes Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject">
+		<xacml:Attribute AttributeId="urn:oasis:names:tc:xacml:1.0:example:attribute:role" IncludeInResult="false">
+			<xacml:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">Physician</xacml:AttributeValue>
+		</xacml:Attribute>
+	</xacml:Attributes>   
+   </attributeProvider>
+   ...
+   <rootPolicyProvider id="rootPolicyProvider" xsi:type="StaticRefBasedRootPolicyProvider">
+      <policyRef>root-rbac-policyset</policyRef>
+   </rootPolicyProvider>
+
+   </pdp>
+   ```
+
 1. Finally, in your code, in order to instantiate a PDP engine, use method `PdpEngineConfiguration#getInstance(confLocation, catalogLocation, extensionXsdLocation)` with aforementioned `pdp.xml`, `catalog.xml` and `pdp-ext.xsd` as `confLocation`, `catalogLocation`, and `extensionXsdLocation` arguments respectively. Then refer to the [Java API section of the README](https://github.com/authzforce/core/blob/master/README.md#evaluating-requests-in-authzforce-native-api-most-efficient) for more information.
 
 # How the PDP uses Attribute Providers
