@@ -95,9 +95,7 @@ The steps to make your own PDP Attribute Provider extension for AuthzForce go as
    `get(attributeFQN, datatype, context)` in charge of actually retrieving the extra attributes
    (`TestAttributeProvider#get(...)` in the example). The `attributeFQN` identifies an XACML attribute's fully qualified name, i.e. category, ID and optional Issuer that the PDP is requesting from your attribute provider; the `datatype` is the expected attribute datatype; and `context` is the request context, including the content from the current XACML Request and possibly extra attributes retrieved so far by other Attribute Providers.
 
-1. When your implementation class is ready, create a text file `org.ow2.authzforce.core.pdp.api.PdpExtension` in
-   folder `src/main/resources/META-INF/services` (you have to create the folder first) and put the fully qualified
-   name of your implementation class on the first line of this file, like in the
+1. When your Attribute Provider implementation class is ready, you create a configuration file to enable AuthzForce extension manager to discover this new extension dynamically at runtime. AuthzForce extension mechanism is based on [Java native extension mechanism](https://docs.oracle.com/javase/tutorial/ext/basics/spi.html#register-service-providers) with [PdpExtension](http://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/PdpExtension.html) as SPI. Your AttributeProvider extension is a so-called *Service Provider* in this context and must be registered as such. Therefore, all you have to do is create a configuration file `org.ow2.authzforce.core.pdp.api.PdpExtension` in folder `src/main/resources/META-INF/services` (you have to create the folder first) and put the fully qualified name of your implementation class on the first line of this file (or a new line if there are others already there), like in the
    [example from AuthzForce source code](https://github.com/authzforce/core/blob/master/pdp-testutils/src/main/resources/META-INF/services/org.ow2.authzforce.core.pdp.api.PdpExtension).
    
 
