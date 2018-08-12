@@ -17,10 +17,10 @@ The steps to make your own PDP Attribute Provider extension for AuthzForce go as
    [Java package naming conventions](https://docs.oracle.com/javase/tutorial/java/package/namingpkgs.html). In this
    schema file, define an XML type for your attribute provider configuration format. This type must extend
    `AbstractAttributeProvider` from namespace `http://authzforce.github.io/xmlns/pdp/ext/3`. You may use the
-   [schema of AuthzForce Test Attribute Provider](https://github.com/authzforce/core/blob/master/pdp-testutils/src/main/resources/org.ow2.authzforce.core.pdp.testutil.ext.xsd)
+   [schema of AuthzForce TestAttributeProvider](https://github.com/authzforce/core/blob/develop/pdp-testutils/src/main/resources/org.ow2.authzforce.core.pdp.testutil.ext.xsd)
    (used for AuthzForce unit tests only) as an example. In this example, the XSD filename is
    `org.ow2.authzforce.core.pdp.testutil.ext.xsd` and the defined XML type extending `AbstractAttributeProvider` is
-   `TestAttributeProvider`.
+   `TestAttributeProviderDescriptor`.
 
 1. Copy the files `bindings.xjb` and `catalog.xml`
    from [AuthzForce source code](https://github.com/authzforce/core/tree/master/pdp-engine/src/main/jaxb) into the
@@ -78,19 +78,18 @@ The steps to make your own PDP Attribute Provider extension for AuthzForce go as
    folder `target/generated-sources/xjc`, one of which corresponds to your attribute provider XML type defined in the
    second step, therefore has the same name and also extends
    `org.ow2.authzforce.xmlns.pdp.ext.AbstractAttributeProvider` class corresponding to `AbstractAttributeProvider`
-   type in the XML schema. For example, in the case of the AuthzForce *Test Attribute Provider* aforementioned, the corresponding generated class is
-   `org.ow2.authzforce.core.pdp.testutil.ext.xmlns.TestAttributeProvider`. In your case and in general, we will refer to it as your
-   *Attribute Provider Model Class*.
+   type in the XML schema. For example, in the case of the AuthzForce *Test AttributeProvider* aforementioned, the corresponding generated class is
+   `org.ow2.authzforce.core.pdp.testutil.ext.xmlns.TestAttributeProviderDescriptor`. In your case and in general, we will refer to it as your *Attribute Provider Model class*.
 
 1. Create your Attribute Provider factory and concrete implementation class (as in the *Factory* design pattern). The factory class must be public, and extend
    [CloseableNamedAttributeProvider.FactoryBuilder](https://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/CloseableNamedAttributeProvider.FactoryBuilder.html)`<APM>`, where `APM` stands for
    your *Attribute Provider Model Class*; and the factory class must have a public no-argument constructor or no constructor. You may use the
-   [AuthzForce TestAttributeProvider implementation class](https://github.com/authzforce/core/blob/master/pdp-testutils/src/main/java/org/ow2/authzforce/core/pdp/testutil/ext/TestAttributeProvider.java)
+   [AuthzForce TestAttributeProvider implementation class](https://github.com/authzforce/core/blob/develop/pdp-testutils/src/main/java/org/ow2/authzforce/core/pdp/testutil/ext/TestAttributeProvider.java)
    (used for AuthzForce unit tests only) as an example. In this example, the static nested class `Factory` is the one
-   extending `CloseableNamedAttributeProvider.FactoryBuilder<org.ow2.authzforce.core.pdp.testutil.ext.xmlns.TestAttributeProvider>`. Such a class has a factory
-   method `getInstance(APM config, ...)` (`getInstance(org.ow2.authzforce.core.pdp.testutil.ext.xmlns.TestAttributeProvider conf, ...)` in the example) that, from an
-   instance of your `APM` representing the XML input (`org.ow2.authzforce.core.pdp.testutil.ext.xmlns.TestAttributeProvider` in the example), creates an instance
-   of your Attribute Provider implementation class (`org.ow2.authzforce.core.pdp.testutil.ext.TestAttributeProvider` in the example). Indeed, your Attribute Provider implementation class must implement the interface  [CloseableNamedAttributeProvider](https://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/CloseableNamedAttributeProvider.html). To facilitate the implementation process, 
+   extending `CloseableNamedAttributeProvider.FactoryBuilder<TestAttributeProviderDescriptor>`. Such a class has a factory
+   method `getInstance(APM config, ...)` (`getInstance(TestAttributeProviderDescriptor conf, ...)` in the example) that, from an
+   instance of your `APM` representing the XML input (`TestAttributeProviderDescriptor` in the example), creates an instance
+   of your Attribute Provider implementation class (`TestAttributeProvider` in the example). Indeed, your Attribute Provider implementation class must implement the interface  [CloseableNamedAttributeProvider](https://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/CloseableNamedAttributeProvider.html). To facilitate the implementation process, 
    instead of implementing this interface directly, you should extend [BaseNamedAttributeProvider](https://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/BaseNamedAttributeProvider.html) in your implementation class, whenever possible. This class already implements the required interface. There are cases where it is not possible; for instance, since [BaseNamedAttributeProvider](https://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/BaseNamedAttributeProvider.html) is an abstract class, if your implementation needs to extend another abstract class, you have no choice but to implement the interface directly, because a Java class cannot extend multiple abstract classes. In any case, as mandated by the interface, your implementation class must implement the method
    `get(attributeFQN, datatype, context)` in charge of actually retrieving the extra attributes
    (`TestAttributeProvider#get(...)` in the example). The `attributeFQN` identifies an XACML attribute's fully qualified name, i.e. category, ID and optional Issuer that the PDP is requesting from your attribute provider; the `datatype` is the expected attribute datatype; and `context` is the request context, including the content from the current XACML Request and possibly extra attributes retrieved so far by other Attribute Providers.
@@ -112,7 +111,7 @@ This JAR is [available on Maven Central](http://repo1.maven.org/maven2/org/ow2/a
 
 The steps to enable the PDP to use the Attribute Provider go as follows:
 1. Make sure the JAR containing your Attribute Provider implementation with schema file, and its own dependencies, if any, are on the classpath.
-1. Import your attribute provider XML schema into the PDP extensions (XML) schema file that will be used as *extensionXsdLocation* argument to method `PdpEngineConfiguration#getInstance(String,String,String)`, say `pdp-ext.xsd`, using `namespace` **only** (no `schemaLocation`), like in the [example from AuthzForce code](https://github.com/authzforce/core/blob/master/pdp-testutils/src/test/resources/pdp-ext.xsd)
+1. Import your attribute provider XML schema into the PDP extensions (XML) schema file that will be used as *extensionXsdLocation* argument to method `PdpEngineConfiguration#getInstance(String,String,String)`, say `pdp-ext.xsd`, using `namespace` **only** (no `schemaLocation`), like in the [example from AuthzForce code](https://github.com/authzforce/core/blob/develop/pdp-testutils/src/test/resources/pdp-ext.xsd)
    with this schema import for AuthzForce `TestAttributeProvider`:
 
    ```xml
@@ -136,7 +135,7 @@ The steps to enable the PDP to use the Attribute Provider go as follows:
    <attributeProvider 
       id="test" 
       xmlns:test="http://authzforce.github.io/core/xmlns/test/3" 
-      xsi:type="test:TestAttributeProvider"
+      xsi:type="test:TestAttributeProviderDescriptor"
       xmlns:xacml="urn:oasis:names:tc:xacml:3.0:core:schema:wd-17" >
 	<xacml:Attributes Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject">
 		<xacml:Attribute AttributeId="urn:oasis:names:tc:xacml:1.0:example:attribute:role" IncludeInResult="false">
