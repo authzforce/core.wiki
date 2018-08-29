@@ -37,6 +37,7 @@ If the Policy Providers listed in table above are not enough for you, you may pr
         <artifactId>authzforce-ce-core-pdp-api</artifactId>
         <!-- WARNING: make sure this version matches the version used by your authzforce-ce-core-pdp-engine JAR version, as mentioned in its Maven POM file. -->
         <version>15.2.0</version>
+        <scope>provided</scope>
        </dependency>
        ...
       </dependencies> 
@@ -81,6 +82,7 @@ TODO: mention the issue with unwanted generation of xacml objectfactory, to be e
         <artifactId>authzforce-ce-core-pdp-api</artifactId>
         <!-- WARNING: make sure this version matches the version used by your authzforce-ce-core-pdp-engine JAR version, as mentioned in its Maven POM file. -->
         <version>15.2.0</version>
+        <scope>provided</scope>
        </dependency>
    ```
 
