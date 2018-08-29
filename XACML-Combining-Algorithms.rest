@@ -22,7 +22,8 @@ The steps to make your own Combining Algorithm extension go as follows:
         <groupId>org.ow2.authzforce</groupId>
         <artifactId>authzforce-ce-core-pdp-api</artifactId>
 <!-- Make sure the version matches the one used by the `authzforce-ce-core-pdp-engine` version you are using.-->
-        <version>15.0.0</version>
+        <version>15.2.0</version>
+        <scope>provided</scope>
        </dependency>
        ...
       </dependencies> 
