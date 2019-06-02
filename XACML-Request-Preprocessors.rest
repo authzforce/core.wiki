@@ -58,4 +58,4 @@ Now you have a Request Preprocessor extension ready for integration into AuthzFo
 Enabling a Request Preprocessor extension
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Set the ``requestPreproc`` element value (inside the `ioProcChain`) to the ID corresponding to your implementation in the PDP configuration file (XML).
+Set the ``requestPreproc`` element value (inside the ``ioProcChain`` element) to the ID corresponding to your implementation in the PDP configuration file (XML).
