@@ -20,9 +20,8 @@ The steps to make your own Request Preprocessor extension for AuthzForce go as f
 
 #. Create a Maven project with ``jar`` packaging type and following Maven dependency:
 
-   .. code-block:: xml
-      :linenos:
-   
+   .. code:: xml
+
       ...
       <dependencies>
        <dependency>
