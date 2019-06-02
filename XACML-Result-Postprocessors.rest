@@ -1,0 +1,51 @@
+With AuthzForce *Result Postprocessors* extensions, you can support new ways of processing XACML Results after evaluation by the PDP engine (e.g. used for implementing `XACML v3.0 Multiple Decision Profile Version 1.0 - Requests for a combined decision <http://docs.oasis-open.org/xacml/3.0/xacml-3.0-multiple-v1-spec-cd-03-en.html#_Toc260837890>`_ ).
+
+Before you can use such extensions in AuthzForce API,
+you must implement one or get it from a third party as such. 
+The AuthzForce project also provides a separate Result Postprocessor extension example for documentation and testing purposes.
+If you wish to make your own Result Postprocessor extension, read on the next section.
+If you wish to test the example provided by AuthzForce or if you have another one ready for use, you may jump to the section 
+`Enabling a Result Postprocessor extension on the PDP`_.
+
+TODO: mention natively supported result Postprocessors and example.
+
+Making a Result Postprocessors extension
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The steps to make your own Result Postprocessors extension go as follows:
+
+#. Create a Maven project with ``jar`` packaging type and following Maven dependency:
+  
+   .. code-block:: xml
+    
+      ...
+      <dependencies>
+       <dependency>
+        <groupId>org.ow2.authzforce</groupId>
+        <artifactId>authzforce-ce-core-pdp-api</artifactId>
+        <version>15.3.0</version>
+       </dependency>
+       ...
+      </dependencies> 
+      ...
+
+#. Create a Java implementation class implementing interface *org.ow2.authzforce.core.pdp.api.DecisionResultPostprocessor*.    
+   This class must have a public no-argument constructor or no constructor.
+   You may use 
+   `AuthzForce TestCombinedDecisionXacmlJaxbResultPostprocessor class <https://github.com/authzforce/core/blob/master/pdp-testutils/src/main/java/org/ow2/authzforce/core/pdp/testutil/ext/TestCombinedDecisionXacmlJaxbResultPostprocessor.java>`_
+   (used for AuthzForce unit tests) as an example. This example provides a test implementation of feature 
+   ``urn:oasis:names:tc:xacml:3.0:profile:multiple:combined-decision`` from 
+   `XACML v3.0 Multiple Decision Profile Version 1.0 <http://docs.oasis-open.org/xacml/3.0/multiple/v1.0/xacml-3.0-multiple-v1.0.html>`_. 
+
+#. When your implementation class is ready, create a text file ``org.ow2.authzforce.core.pdp.api.PdpExtension`` in
+   folder ``src/main/resources/META-INF/services`` (you have to create the folder first) and put the fully qualified
+   name of your implementation class on the first line of this file, like in the
+   `example from AuthzForce source code <https://github.com/authzforce/core/blob/develop/pdp-testutils/src/main/resources/META-INF/services/org.ow2.authzforce.core.pdp.api.PdpExtension>`_.
+   
+#. Run Maven ``package`` to produce a JAR from the Maven project.
+
+Now you have a Result Postprocessor extension ready for integration into AuthzForce, as explained in the next section.
+
+Enabling a Result Postprocessor extension on the PDP
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Set the ``resultPostproc`` element value (inside the ``ioProcChain`` element) in the PDP configuration file (XML) to the ID corresponding to your implementation.
