@@ -1,8 +1,8 @@
-With AuthZForce *Request Preprocessor* extensions, you can support new ways of processing XACML Requests before evaluation by the PDP engine (e.g. used for implementing `XACML v3.0 Multiple Decision Profile Version 1.0 - Repeated attribute categories (§3.3) <http://docs.oasis-open.org/xacml/3.0/multiple/v1.0/cs02/xacml-3.0-multiple-1.0-cs02.html#_Toc388943334>`_ ), for example support alternative request formats/syntax that can be translated to XACML.
+With AuthzForce *Request Preprocessor* extensions, you can support new ways of processing XACML Requests before evaluation by the PDP engine (e.g. used for implementing `XACML v3.0 Multiple Decision Profile Version 1.0 - Repeated attribute categories (§3.3) <http://docs.oasis-open.org/xacml/3.0/multiple/v1.0/cs02/xacml-3.0-multiple-1.0-cs02.html#_Toc388943334>`_ ), for example support alternative request formats/syntax that can be translated to XACML.
 
 Before you can use such extensions in AuthzForce API,
 you must implement one or get it from a third party as such; 
-and then you deploy it on Authzforce server and enable it on a specific domain. 
+and then you deploy it on AuthzForce Server and enable it on a specific domain. 
 Beware that AuthzForce already provides a Request Preprocessor implementing the functionality identified by 
 *urn:oasis:names:tc:xacml:3.0:profile:multiple:repeated-attribute-categories* 
 in `XACML v3.0 Multiple Decision Profile Version 1.0 - Repeated attribute categories (§3.3)`_. 
