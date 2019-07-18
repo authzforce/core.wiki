@@ -64,7 +64,15 @@ If the Policy Providers listed in table above are not enough for you, you may pr
                <bindingIncludes>
                   <include>bindings.xjb</include>
                </bindingIncludes>
+               <schemaDirectory>src/main/resources</schemaDirectory>
             </configuration>
+            <executions>
+		<execution>
+		    <goals>
+			<goal>generate</goal>
+		    </goals>
+		</execution>
+            </executions>
          </plugin>
         ...
        </plugins>
