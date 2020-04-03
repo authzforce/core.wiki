@@ -8,22 +8,15 @@ The steps to make your own Function extension go as follows:
 
 #. Create a Maven project with ``jar`` packaging type and following Maven dependency:
 
-   ```xml
+   .. code-block:: xml
+      :linenos:
    
-      ...
-      <dependencies>
-      ...
        <dependency>
         <groupId>org.ow2.authzforce</groupId>
         <artifactId>authzforce-ce-core-pdp-api</artifactId>
-        <!-- Make sure the version matches the one used by the `authzforce-ce-core-pdp-engine` version you are using.-->
-        <version>15.0.0</version>
+        <version>15.3.0</version>
         <scope>provided<scope>
        </dependency>
-      ...
-      </dependencies> 
-      ...
-   ```
    
    **Make sure the version matches the one used by the `authzforce-ce-core-pdp-engine` version you are using.**
 
