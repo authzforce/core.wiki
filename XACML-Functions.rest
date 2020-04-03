@@ -8,17 +8,16 @@ The steps to make your own Function extension go as follows:
 
 #. Create a Maven project with ``jar`` packaging type and following Maven dependency:
 
-   .. code-block:: xml
-      :linenos:
+   ::
    
-       <dependency>
+      <dependency>
         <groupId>org.ow2.authzforce</groupId>
         <artifactId>authzforce-ce-core-pdp-api</artifactId>
         <version>15.3.0</version>
         <scope>provided<scope>
-       </dependency>
+      </dependency>
    
-   **Make sure the version matches the one used by the `authzforce-ce-core-pdp-engine` version you are using.**
+   Make sure the version matches the one used by the ``authzforce-ce-core-pdp-engine`` version you are using.
 
 #. A Function extension class must implement interface ``org.ow2.authzforce.core.pdp.api.func.Function``; and have a public no-argument constructor or no constructor.
    Instead of implementing this ``Function`` interface directly, you should extend one of the following ``Function`` sub-classes whenever possible, depending on your needs:
