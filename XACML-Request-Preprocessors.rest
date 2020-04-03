@@ -11,8 +11,6 @@ If you wish to make your own Request Preprocessor extension, read on the next se
 If you wish to test the example provided by AuthzForce or if you have another one ready for use, you may jump to the section 
 `Enabling a Request Preprocessor extension`_.
 
-TODO: mention natively supported Request Preprocessors and give example.
-
 Making a Request Preprocessor extension
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
