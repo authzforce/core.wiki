@@ -40,7 +40,7 @@ The steps to make your own Request Preprocessor extension for AuthzForce go as f
    You may use AuthzForce 
    `SingleDecisionXacmlJaxbRequestPreprocessor.LaxVariantFactory (resp. SingleDecisionXacmlJaxbRequestPreprocessor.StrictVariantFactory) class <https://github.com/authzforce/core/blob/master/pdp-engine/src/main/java/org/ow2/authzforce/core/pdp/impl/io/SingleDecisionXacmlJaxbRequestPreprocessor.java>`_
    as an example for *-lax* (resp. *-strict*) request preprocessor. 
-   This class implements the minimal XACML 3.0 Core-compliant request filter identified by 
+   This class implements the minimal XACML 3.0 Core-compliant request preprocessor identified by 
    ``urn:ow2:authzforce:feature:pdp:request-preproc:xacml-xml:default-lax`` (resp. ``urn:ow2:authzforce:feature:pdp:request-preproc:xacml-xml:default-strict``).
 
 #. When your implementation class is ready, create a text file ``org.ow2.authzforce.core.pdp.api.PdpExtension`` in
