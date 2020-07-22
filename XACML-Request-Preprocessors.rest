@@ -25,7 +25,7 @@ The steps to make your own Request Preprocessor extension for AuthzForce go as f
        <dependency>
         <groupId>org.ow2.authzforce</groupId>
         <artifactId>authzforce-ce-core-pdp-api</artifactId>
-        <version>15.3.0</version>
+        <version>17.0.0</version>
        </dependency>
        ...
       </dependencies> 
