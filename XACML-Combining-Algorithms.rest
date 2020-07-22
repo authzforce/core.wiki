@@ -22,7 +22,7 @@ The steps to make your own Combining Algorithm extension go as follows:
         <groupId>org.ow2.authzforce</groupId>
         <artifactId>authzforce-ce-core-pdp-api</artifactId>
 <!-- Make sure the version matches the one used by the `authzforce-ce-core-pdp-engine` version you are using.-->
-        <version>15.2.0</version>
+        <version>17.0.0</version>
         <scope>provided</scope>
        </dependency>
        ...
@@ -47,7 +47,7 @@ The steps to make your own Combining Algorithm extension go as follows:
      the *on-permit-apply-second* policy combining algorithm from 
      `XACML 3.0 Additional Combining Algorithms Profile Version 1.0 <http://docs.oasis-open.org/xacml/xacml-3.0-combalgs/v1.0/xacml-3.0-combalgs-v1.0.html>`_.
      You may use 
-     `AuthzForce TestOnPermitApplySecondCombiningAlg class <https://github.com/authzforce/core/blob/release-13.2.0/pdp-testutils/src/main/java/org/ow2/authzforce/core/pdp/testutil/ext/TestOnPermitApplySecondCombiningAlg.java>`_
+     `AuthzForce TestOnPermitApplySecondCombiningAlg class <https://github.com/authzforce/core/blob/release-16.0.0/pdp-testutils/src/main/java/org/ow2/authzforce/core/pdp/testutil/ext/TestOnPermitApplySecondCombiningAlg.java>`_
      (used for AuthzForce unit tests) as an example of implementation for this algorithm.
     
    This class must have a public no-argument constructor or no constructor.
@@ -55,7 +55,7 @@ The steps to make your own Combining Algorithm extension go as follows:
 #. When your implementation class is ready, create a text file ``org.ow2.authzforce.core.pdp.api.PdpExtension`` in
    folder ``src/main/resources/META-INF/services`` (you have to create the folder first) and put the fully qualified
    name of your implementation class on the first line of this file, like in the
-   `example from Authzforce source code <https://github.com/authzforce/core/blob/release-13.2.0/pdp-testutils/src/main/resources/META-INF/services/org.ow2.authzforce.core.pdp.api.PdpExtension>`_.
+   `example from Authzforce source code <https://github.com/authzforce/core/blob/release-16.0.0/pdp-testutils/src/main/resources/META-INF/services/org.ow2.authzforce.core.pdp.api.PdpExtension>`_.
    
 #. Run Maven ``package`` to produce a JAR from the Maven project.
 
@@ -66,7 +66,7 @@ Integrating a Combining Algorithm extension into AuthzForce
 
 This section assumes you have a Combining Algorithm extension in form of a JAR, typically produced by the process described in the previous section. 
 You may use AuthzForce PDP Core Tests JAR if you only wish to test the examples in this documentation. 
-This JAR is available on Maven Central: groupId= ``org.ow2.authzforce``, artifactId= ``authzforce-ce-core-pdp-testutils``, version= ``13.3.1``.
+This JAR is available on Maven Central: groupId= ``org.ow2.authzforce``, artifactId= ``authzforce-ce-core-pdp-testutils``, version= ``16.0.0``.
 
 Enabling a Combining Algorithm extension on AuthzForce
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
