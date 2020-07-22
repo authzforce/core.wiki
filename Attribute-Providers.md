@@ -34,7 +34,7 @@ The steps to make your own PDP Attribute Provider extension for AuthzForce go as
        <dependency>
         <groupId>org.ow2.authzforce</groupId>
         <artifactId>authzforce-ce-core-pdp-api</artifactId>
-        <version>15.0.0</version>
+        <version>17.0.0</version>
         <scope>provided</scope>
        </dependency>
        ...
