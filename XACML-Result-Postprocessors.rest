@@ -21,19 +21,21 @@ The steps to make your own Result Postprocessors extension go as follows:
        <dependency>
         <groupId>org.ow2.authzforce</groupId>
         <artifactId>authzforce-ce-core-pdp-api</artifactId>
-        <version>15.3.0</version>
+        <version>17.0.0</version>
        </dependency>
        ...
       </dependencies> 
       ...
 
-#. Create a Java implementation class implementing interface *org.ow2.authzforce.core.pdp.api.DecisionResultPostprocessor*.    
+#. Create your ResultPostprocessor factory and concrete implementation
+   class (as in the *Factory* design pattern). The factory class must be
+   public, and implement interface `org.ow2.authzforce.core.pdp.api.DecisionResultPostprocessor.Factory <https://www.javadoc.io/doc/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/DecisionResultPostprocessor.Factory.html>`_.    
    This class must have a public no-argument constructor or no constructor.
    You may use 
    `AuthzForce TestCombinedDecisionXacmlJaxbResultPostprocessor class <https://github.com/authzforce/core/blob/master/pdp-testutils/src/main/java/org/ow2/authzforce/core/pdp/testutil/ext/TestCombinedDecisionXacmlJaxbResultPostprocessor.java>`_
    (used for AuthzForce unit tests) as an example. This example provides a test implementation of feature 
    ``urn:oasis:names:tc:xacml:3.0:profile:multiple:combined-decision`` from 
-   `XACML v3.0 Multiple Decision Profile Version 1.0 <http://docs.oasis-open.org/xacml/3.0/multiple/v1.0/xacml-3.0-multiple-v1.0.html>`_. 
+   `XACML v3.0 Multiple Decision Profile Version 1.0 <http://docs.oasis-open.org/xacml/3.0/multiple/v1.0/xacml-3.0-multiple-v1.0.html>`_.  If you are processing XACML/XML Response, you may extend the more convenient `class org.ow2.authzforce.core.pdp.api.io.BaseXacmlJaxbResultPostprocessor.Factoryhttps://www.javadoc.io/doc/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/io/BaseXacmlJaxbResultPostprocessor.Factory.html>_.
 
 #. When your implementation class is ready, create a text file ``org.ow2.authzforce.core.pdp.api.PdpExtension`` in
    folder ``src/main/resources/META-INF/services`` (you have to create the folder first) and put the fully qualified
