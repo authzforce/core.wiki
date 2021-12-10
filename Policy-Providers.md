@@ -19,7 +19,49 @@ If and only if the implementation class of the Policy Provider you want to use i
 1. Import the schema of the Policy Provider into the *extension activation* XSD file, e.g. `pdp-ext.xsd`, by adding a XSD `import` with `namespace` attribute only for each one - see *ID* column in table above for examples - like in [this example](../blob/master/pdp-testutils/src/test/resources/pdp-ext.xsd). This *extension activation* XSD file is an XML schema that imports the schemas of all extensions you want to enable on the PDP, except for the ones in `org.ow2.authzforce.core.pdp.impl`. Therefore, if all extensions are in `org.ow2.authzforce.core.pdp.impl` package, you do not need such a file; else if you don't have such a `pdp-ext.xsd` yet, just create one from the example.
 1. For each extension's schema imported in `pdp-ext.xsd`, in the XML catalog file, e.g. `catalog.xml`, add a `uri` entry mapping the namespace to the actual XML schema URL - see *XML schema URL* column in table above for examples - like in [this example](../blob/master/pdp-testutils/src/test/resources/catalog.xml). If you don't have an XML catalog yet, just create one from the example.
 1. In PDP configuration file, e.g. `pdp.xml`, set the `policyProvider` element to the wanted Policy Provider's XML type - see *ID* column in previous table - and the `rootPolicyRef` element to the ID (PolicyId or PolicySetId) of the PDP's root policy provided by the `policyProvider` itself, like in [this example](../blob/master/pdp-testutils/src/test/resources/org/ow2/authzforce/core/pdp/testutil/test/pdp.xml). If you don't have a PDP configuration file, just create one from the example.
-1. Finally, in your code, in order to instantiate a PDP engine, use method [PdpEngineConfiguration#getInstance(confLocation, catalogLocation, extensionXsdLocation)](https://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-engine/latest/org/ow2/authzforce/core/pdp/impl/PdpEngineConfiguration.html#getInstance-java.lang.String-java.lang.String-java.lang.String-) with aforementioned `pdp.xml`, `catalog.xml` and `pdp-ext.xsd` as `confLocation`, `catalogLocation`, and `extensionXsdLocation` arguments respectively; then use the result as `configuration` argument to [BasePdpEngine(configuration) constructor](https://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-engine/latest/org/ow2/authzforce/core/pdp/impl/BasePdpEngine.html#BasePdpEngine-org.ow2.authzforce.core.pdp.impl.PdpEngineConfiguration-).  
+1. Finally, in your code, in order to instantiate a PDP engine, use method [PdpEngineConfiguration#getInstance(confLocation, catalogLocation, extensionXsdLocation)](https://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-engine/latest/org/ow2/authzforce/core/pdp/impl/PdpEngineConfiguration.html#getInstance-java.lang.String-java.lang.String-java.lang.String-) with aforementioned `pdp.xml`, `catalog.xml` and `pdp-ext.xsd` as `confLocation`, `catalogLocation`, and `extensionXsdLocation` arguments respectively; then use the result as `configuration` argument to [BasePdpEngine(configuration) constructor](https://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-engine/latest/org/ow2/authzforce/core/pdp/impl/BasePdpEngine.html#BasePdpEngine-org.ow2.authzforce.core.pdp.impl.PdpEngineConfiguration-). 
+
+## More info on the MongoDbPolicyProvider
+The [MongoDbPolicyProviderTest](https://github.com/authzforce/core/blob/develop/pdp-testutils/src/test/java/org/ow2/authzforce/core/pdp/testutil/test/MongoDbPolicyProviderTest.java) is the reference on how to use this policy provider. 
+
+### Prepare the policies in the MongoDB collection
+The [MongoDbPolicyProviderTest#setUpBeforeClass()](https://github.com/authzforce/core/blob/master/pdp-testutils/src/test/java/org/ow2/authzforce/core/pdp/testutil/test/MongoDbPolicyProviderTest.java#L99) method gives an example of how to upload a Policy or PolicySet to MongoDB properly so that it can be retrieved successfully by the policy provider. So if you are uploading policies using Java, feel free to reuse the code. If you are using another programming language, make sure you upload policies in a collection of JSON objects with the following fields (key-value pairs):
+
+ - "id" (string): the Policy(Set) ID
+ - "version" (string): the Policy(Set) version
+ - "type" (string): the Policy(Set) type, i.e. `{urn:oasis:names:tc:xacml:3.0:core:schema:wd-17}Policy` for XACML 3.0 Policy, or `{urn:oasis:names:tc:xacml:3.0:core:schema:wd-17}PolicySet` for a XACML 3.0 PolicySet
+ - "content" (string): the actual Policy(Set)'s XML document as string (plain text)
+
+### Installing and configuring the Policy Provider
+Please make sure the JAR with the MongoDB policy provider, i.e. the `authzforce-ce-core-pdp-testutils` module (in the **same version** as `authzforce-ce-core-pdp-engine`) is on the classpath with *all its required dependencies*. The main dependencies (looking at the pom of `pdp-testutils` module) in Maven terms are:
+
+```xml
+<dependency>
+         <groupId>org.jongo</groupId>
+         <artifactId>jongo</artifactId>
+	 <!-- Set the version to whatever version is specified in authzforce-ce-core-pdp-testutils Maven POM.  -->
+         <version>${jongo.version}</version>
+</dependency>
+<dependency>
+         <groupId>org.mongodb</groupId>
+         <artifactId>mongo-java-driver</artifactId>
+	<!-- Set the version to whatever version is specified in authzforce-ce-core-pdp-testutils Maven POM. -->
+         <version>${mongo-java-driver.version}</version>
+</dependency>
+```
+
+These dependencies have dependencies as well, so make sure to include them all, if not already on the classpath. (There is a way to assemble all jars in a dependency tree automatically with Maven.)
+
+Then do steps 2 to 4 of [Using Policy Providers](https://github.com/authzforce/core/wiki/Policy-Providers#using-policy-providers), that is to say:
+1. Add this import to PDP extensions schema (`pdp-ext.xsd`) to allow using the extension(s) from the `authzforce-ce-core-pdp-testutils` module in PDP configuration:
+    ```xml
+    <xs:import namespace="http://authzforce.github.io/core/xmlns/test/3" />
+    ```
+1. Add an entry to the XML catalog (`catalog.xml`) to locate the schema corresponding to this namespace:
+    ```xml
+    <uri name="http://authzforce.github.io/core/xmlns/test/3" uri="classpath:org.ow2.authzforce.core.pdp.testutil.ext.xsd" />
+    ```
+1. Add the `policyProvider` element to the PDP configuration (`pdp.xml`), using the new namespace above, like in [this example](https://github.com/authzforce/core/blob/master/pdp-testutils/src/test/resources/org/ow2/authzforce/core/pdp/testutil/test/pdp.xml) (follow the link). 
 
 # Making new Policy Providers
 
