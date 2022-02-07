@@ -5,6 +5,19 @@ If you wish to make your own attribute provider, read on the section [Making an 
 
 If you wish to understand in details how the PDP loads and uses Attribute Providers during initialization and policy evaluation for each request, see the section [How the PDP uses Attribute Providers](#how-the-pdp-uses-attribute-providers).
 
+# Out-of-the-box Attribute Providers
+The following Attribute Providers are provided out-of-the-box in open source: 
+
+ID | Description | XML schema URL |Required Maven dependency|Implementation class
+--- | --- | --- | --- | ---
+`{http://authzforce.github.io/core/xmlns/pdp/8}` `StdEnvAttributeProviderDescriptor` | Provides the standard environment attributes specified in XACML 3.0 Core specification, §10.2.5: current-time, current-date and current-dateTime.| [classpath:pdp.xsd](../blob/master/pdp-engine/src/main/resources/pdp.xsd)|`org.ow2.authzforce`/`authzforce-ce-core-pdp-engine`/`19.0.0` (and later)|[org.ow2.authzforce.core.pdp.impl.StandardEnvironmentAttributeProvider](../blob/master/pdp-engine/src/main/java/org/ow2/authzforce/core/pdp/impl/StandardEnvironmentAttributeProvider.java)
+`{http://authzforce.github.io/core/xmlns/pdp/8}` `XacmlVariableBasedAttributeProvider` | Provides attributes based on XACML VariableDefinitions, allowing to use XACML Variables through special AttributeDesignators (in a defined Category), typically in Match elements.| [classpath:pdp.xsd](../blob/master/pdp-engine/src/main/resources/pdp.xsd)|`org.ow2.authzforce`/`authzforce-ce-core-pdp-engine`/`19.0.0` (and later)|[org.ow2.authzforce.core.pdp.impl.XacmlVariableBasedAttributeProvider](../blob/master/pdp-engine/src/main/java/org/ow2/authzforce/core/pdp/impl/XacmlVariableBasedAttributeProvider.java)
+
+Column info:
+* ID: XML {namespace}type to use to instantiate the extension in a PDP configuration file. The namespace is used in the PDP extensions schema to enable the extension, i.e. in the schema whose location is passed as `extensionXsdLocation` argument to [PdpEngineConfiguration#getInstance(...)](https://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-engine/latest/org/ow2/authzforce/core/pdp/impl/PdpEngineConfiguration.html#getInstance-java.lang.String-java.lang.String-java.lang.String-), you must have an entry: `<xs:import namespace="http://authzforce.github.io/core/xmlns/test/3" />` (where `xs` would be the prefix associated to namespace `http://www.w3.org/2001/XMLSchema`), except for extensions implemented in package `org.ow2.authzforce.core.pdp.impl`;
+* XML schema URL: `uri` value to be used in the XML catalog entry, i.e. in the XML catalog whose location is passed as `catalogLocation` argument to [PdpEngineConfiguration#getInstance(...)](https://javadoc.io/page/org.ow2.authzforce/authzforce-ce-core-pdp-engine/latest/org/ow2/authzforce/core/pdp/impl/PdpEngineConfiguration.html#getInstance-java.lang.String-java.lang.String-java.lang.String-), you must have an entry: `<uri name="{the XML namespace in *ID* column}" uri="{the XML schema location}" />` , except for extensions implemented in package `org.ow2.authzforce.core.pdp.impl`. Follow the link to go to the XML schema where the extension's configuration format (XML type definition) is defined.
+* Implementation class: Java implementation class.
+
 # Making an Attribute Provider
 
 The steps to make your own PDP Attribute Provider extension for AuthzForce go as follows:
