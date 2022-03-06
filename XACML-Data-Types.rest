@@ -18,7 +18,7 @@ The steps to make your own Attribute Datatype extension for AuthzForce go as fol
         <groupId>org.ow2.authzforce</groupId>
         <artifactId>authzforce-ce-core-pdp-api</artifactId>
         <!-- Make sure the version matches the one used by the `authzforce-ce-core-pdp-engine` version you are using.-->
-        <version>17.0.0</version>
+        <version>20.0.0</version>
         <scope>provided<scope>
        </dependency>
       ...
@@ -29,12 +29,12 @@ The steps to make your own Attribute Datatype extension for AuthzForce go as fol
    **Make sure the version matches the one used by the `authzforce-ce-core-pdp-engine` version you are using.**
 
 #. Create your attribute datatype factory and value instance class (as in the *Factory* design pattern). The factory class must be public, and implement interface
-   ``org.ow2.authzforce.core.pdp.api.value.DatatypeFactory<AV>``, where ``AV`` stands for
+   ``org.ow2.authzforce.core.pdp.api.value.AttributeValueFactory<AV>``, where ``AV`` stands for
    your *AttributeValue Implementation Class*, i.e. the concrete attribute value implementation class; 
    and the factory class must have a public no-argument constructor or no constructor.
    
    To facilitate the implementation process, 
-   instead of implementing this ``DatatypeFactory`` interface directly, you should extend one of the following ``DatatypeFactory`` sub-classes when it applies:
+   instead of implementing this ``AttributeValueFactory`` interface directly, you should extend one of the following ``AttributeValueFactory`` sub-classes when it applies:
    
    * ``org.ow2.authzforce.core.pdp.api.value.SimpleValue.StringContentOnlyFactory<AV>``: to be extended for implementing text-only primitive datatypes 
      (equivalent to simple XML types).
@@ -48,7 +48,7 @@ The steps to make your own Attribute Datatype extension for AuthzForce go as fol
    * ``org.ow2.authzforce.core.pdp.api.value.SimpleValue.Factory<AV>``: to be extended for implementing primitive XACML datatypes with XML attributes
      (equivalent to complex XML types with simple content). An example of such datatype is ``xpathExpression`` which requires an XML attribute named ``XPathCategory``. 
      Note that the datatype ``xpathExpression`` is natively supported but enabled only if feature ``urn:ow2:authzforce:feature:pdp:core:xpath-eval`` is enabled in the PDP configuration.
-   * ``org.ow2.authzforce.core.pdp.api.value.BaseDatatypeFactory<AV>``: to be extended for implementing
+   * ``org.ow2.authzforce.core.pdp.api.value.BaseAttributeValueFactory<AV>``: to be extended for implementing
      `structured attributes (XACML 3.0 Core, §8.2) <http://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html#_Toc325047203>`_ 
      (equivalent to complex XML types with complex content).
      You may use
