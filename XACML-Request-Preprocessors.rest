@@ -36,7 +36,7 @@ The steps to make your own Request Preprocessor extension for AuthzForce go as f
    This factory class's main goal is to create instances of ``org.ow2.authzforce.core.pdp.api.DecisionRequestPreprocessor``.
    As the latter is an interface, you need a concrete subclass for your implementation. 
    Instead of implementing the interface ``DecisionRequestPreprocessor`` directly to do so, you should extend class 
-   `org.ow2.authzforce.core.pdp.api.io.BaseXacmlJaxbRequestPreprocessor<https://javadoc.io/doc/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/io/BaseXacmlJaxbRequestPreprocessor.html>` to facilitate the process whenever possible.
+   `org.ow2.authzforce.core.pdp.api.io.BaseXacmlJaxbRequestPreprocessor <https://javadoc.io/doc/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/io/BaseXacmlJaxbRequestPreprocessor.html>`_ to facilitate the process whenever possible.
    You may use AuthzForce 
    `SingleDecisionXacmlJaxbRequestPreprocessor.LaxVariantFactory (resp. SingleDecisionXacmlJaxbRequestPreprocessor.StrictVariantFactory) class <https://github.com/authzforce/core/blob/master/pdp-engine/src/main/java/org/ow2/authzforce/core/pdp/impl/io/SingleDecisionXacmlJaxbRequestPreprocessor.java>`_
    as an example for *-lax* (resp. *-strict*) request preprocessor. 
