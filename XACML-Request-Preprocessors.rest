@@ -37,16 +37,16 @@ The steps to make your own Request Preprocessor extension for AuthzForce go as f
    As the latter is an interface, you need a concrete subclass for your implementation. 
    Instead of implementing the interface ``DecisionRequestPreprocessor`` directly to do so, you should extend class 
    `org.ow2.authzforce.core.pdp.api.io.BaseXacmlJaxbRequestPreprocessor <https://javadoc.io/doc/org.ow2.authzforce/authzforce-ce-core-pdp-api/latest/org/ow2/authzforce/core/pdp/api/io/BaseXacmlJaxbRequestPreprocessor.html>`_ to facilitate the process whenever possible.
-   You may use AuthzForce 
+   
+   You may look at the `CustomTestRequestPreprocessorFactory class <https://github.com/authzforce/core/blob/master/pdp-testutils/src/test/java/org/ow2/authzforce/core/pdp/testutil/test/CustomTestRequestPreprocessorFactory.java>`_ as an example, and also 
    `SingleDecisionXacmlJaxbRequestPreprocessor.LaxVariantFactory (resp. SingleDecisionXacmlJaxbRequestPreprocessor.StrictVariantFactory) class <https://github.com/authzforce/core/blob/master/pdp-engine/src/main/java/org/ow2/authzforce/core/pdp/impl/io/SingleDecisionXacmlJaxbRequestPreprocessor.java>`_
-   as an example for *-lax* (resp. *-strict*) request preprocessor. 
-   This class implements the minimal XACML 3.0 Core-compliant request preprocessor identified by 
+   as an example for *-lax* (resp. *-strict*) request preprocessor that implements the minimal XACML 3.0 Core-compliant request preprocessor identified by 
    ``urn:ow2:authzforce:feature:pdp:request-preproc:xacml-xml:default-lax`` (resp. ``urn:ow2:authzforce:feature:pdp:request-preproc:xacml-xml:default-strict``).
 
 #. When your implementation class is ready, create a text file ``org.ow2.authzforce.core.pdp.api.PdpExtension`` in
    folder ``src/main/resources/META-INF/services`` (you have to create the folder first) and put the fully qualified
    name of your implementation class on the first line of this file, like in the
-   `example from AuthzForce source code <https://github.com/authzforce/core/blob/develop/pdp-testutils/src/main/resources/META-INF/services/org.ow2.authzforce.core.pdp.api.PdpExtension>`_.
+   `example from AuthzForce test source code <`https://github.com/authzforce/core/blob/master/pdp-testutils/src/test/resources/META-INF/services/org.ow2.authzforce.core.pdp.api.PdpExtension>`_ that is used for the `CustomTestRequestPreprocessorFactory` class.
    
 #. Run Maven ``package`` to produce a JAR from the Maven project.
 
